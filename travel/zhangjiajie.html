@@ -133,7 +133,7 @@ function applyPreset(key){const p=presets[key];if(!p)return;startId=p.start;endI
 function updateRouteFields(){$('startButton').querySelector('span:nth-child(2)').textContent=nodeMap[startId]?.name||'选择起点';$('endButton').querySelector('span:nth-child(2)').textContent=nodeMap[endId]?.name||'选择终点';renderVia();}
 function renderVia(){$('viaCount').textContent=viaIds.length;$('viaList').innerHTML=viaIds.map((id,i)=>`<div class="via-chip"><span class="num">${i+1}</span><span class="name">${esc(nodeMap[id]?.short||id)}</span><span>${esc(zoneName(nodeMap[id]))}</span><button data-remove="${i}">×</button></div>`).join('');$('viaList').querySelectorAll('[data-remove]').forEach(b=>b.onclick=()=>{viaIds.splice(Number(b.dataset.remove),1);renderVia();});}
 function sheetViewportHeight(){return Math.round(window.visualViewport?.height||window.innerHeight);}
-function sheetBounds(){const vh=sheetViewportHeight(),mapTop=document.querySelector('#mapWrap').getBoundingClientRect().top;return {min:96,max:Math.max(190,vh-mapTop-12)};}
+function sheetBounds(){const vh=sheetViewportHeight(),mapTop=document.querySelector('#mapWrap').getBoundingClientRect().top,safeBottom=parseFloat(getComputedStyle($('sheet')).paddingBottom)||0;return {min:88+safeBottom,max:Math.max(190,vh-mapTop-12)};}
 function setSheetHeight(next,animate){const sh=$('sheet'),b=sheetBounds(),h=Math.max(b.min,Math.min(b.max,next));sh.classList.remove('expanded');sh.style.height=h+'px';sh.classList.toggle('collapsed',h<150);if(animate)sh.classList.add('sheet-animate');else sh.classList.remove('sheet-animate');return h;}
 function bindSheetGesture(){
  const sh=$('sheet'),grab=$('grab');let drag=null,suppressClick=false;
