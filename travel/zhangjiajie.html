@@ -82,6 +82,16 @@
 .photo-cache-bar button{flex:none;border:1px solid #dce7dc;border-radius:8px;background:#eef5ee;color:#365e46;padding:8px 10px;font-size:10px;font-weight:650}
 @media(max-width:799px){.photo-cache-bar span{font-size:11px}.photo-cache-bar button{font-size:11px;padding:9px 11px}}
 
+
+/* Compact translucent map annotations, independently of drawer height. */
+.map-info-stack{position:absolute;z-index:12;top:96px;left:10px;display:flex;flex-direction:column;align-items:flex-start;gap:5px;max-width:calc(100% - 20px);pointer-events:none}
+.map-info-stack .height-badge,.map-info-stack .map-legend{position:static;inset:auto;background:rgba(255,255,255,.64);border:1px solid rgba(226,232,225,.7);box-shadow:none;pointer-events:none;padding:5px 7px}
+.map-info-stack .height-badge{font-size:9px;line-height:1.45;max-width:100%}
+.map-info-stack .height-badge b{font-size:10px}
+.map-info-stack .map-legend{gap:5px 8px;max-width:100%}
+.map-info-stack .legend-item{font-size:9px;color:#354b40}
+@media(min-width:800px){.map-info-stack{left:14px;max-width:calc(100% - 450px)}}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
@@ -108,8 +118,8 @@
 </g><g id="routeLayer"></g><g id="markerLayer"></g><g id="userLayer"></g></svg>
 <div class="map-top"><div class="search-wrap"><div class="searchbox"><span>⌕</span><input id="searchInput" placeholder="搜索景点、门票站、索道、厕所…" autocomplete="off"><button id="clearSearch">清除</button></div><div class="search-results" id="searchResults"></div></div><div class="map-tools"><button id="zoomIn">＋</button><button id="zoomOut">－</button></div></div>
 <div class="filter-row"><button class="chip active" data-filter="all">全部</button><button class="chip" data-filter="gate">门票站</button><button class="chip" data-filter="area">片区</button><button class="chip" data-filter="spot">景点</button><button class="chip" data-filter="transport">交通</button><button class="chip" data-filter="facility">厕所／医疗</button><button class="chip" data-zone="valley">山下溪谷</button><button class="chip" data-zone="summit">山顶峰林</button></div>
-<div class="height-badge"><b>地势关系</b><br>山上：袁家界 · 杨家界 · 天子山<br>山下：金鞭溪 · 十里画廊<br>天梯／索道／环保车连接上下</div>
-<div class="map-legend"><span class="legend-item"><i class="legend-line walk"></i>徒步</span><span class="legend-item"><i class="legend-line bus"></i>环保车</span><span class="legend-item"><i class="legend-line cable"></i>索道</span><span class="legend-item"><i class="legend-line lift"></i>百龙天梯</span><span class="legend-item"><i class="legend-line tram"></i>观光电车</span></div>
+<div class="map-info-stack"><div class="height-badge"><b>地势关系</b><br>山上：袁家界 · 杨家界 · 天子山<br>山下：金鞭溪 · 十里画廊<br>天梯／索道／环保车连接上下</div>
+<div class="map-legend"><span class="legend-item"><i class="legend-line walk"></i>徒步</span><span class="legend-item"><i class="legend-line bus"></i>环保车</span><span class="legend-item"><i class="legend-line cable"></i>索道</span><span class="legend-item"><i class="legend-line lift"></i>百龙天梯</span><span class="legend-item"><i class="legend-line tram"></i>观光电车</span></div></div>
 </div>
 
 <aside class="sheet" id="sheet"><div class="grab" id="grab" role="button" tabindex="0" aria-label="拖动调整面板高度"><span></span><small>拖动调整</small></div><nav class="tabs"><button class="active" data-tab="route">路线</button><button data-tab="detail">地点</button><button data-tab="facility">设施</button><button data-tab="help">帮助</button></nav><div class="sheet-scroll">
