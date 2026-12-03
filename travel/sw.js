@@ -1,4 +1,4 @@
-const CACHE='hunan-travel-pwa-v2';
+const CACHE='hunan-travel-pwa-v3';
 const FILES=['./','./index.html','./zhangjiajie.html','./hunan.html','./manifest.webmanifest','./icon.svg'];
 const IMAGE_MAP={
   './images/yuan.jpg':'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Stunning_rock_formations_in_Bailong_%28%E7%99%BD%E9%BE%99%EF%BC%89Yuanjiajie_%EF%BC%88%E8%A2%81%E5%AE%B6%E7%95%8C%EF%BC%89scenic_area.jpg/1280px-Stunning_rock_formations_in_Bailong_%28%E7%99%BD%E9%BE%99%EF%BC%89Yuanjiajie_%EF%BC%88%E8%A2%81%E5%AE%B6%E7%95%8C%EF%BC%89scenic_area.jpg',
