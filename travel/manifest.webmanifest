@@ -1,0 +1,18 @@
+{
+  "name": "湖南旅行离线导览",
+  "short_name": "湖南离线导览",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f1f4ef",
+  "theme_color": "#21483d",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
