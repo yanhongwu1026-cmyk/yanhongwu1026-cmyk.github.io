@@ -76,6 +76,12 @@
  .real-photo{height:190px}
  .photo-figure figcaption{font-size:9px;line-height:1.5}
 }
+
+.photo-cache-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 0 10px;margin-bottom:10px;border-bottom:1px solid #edf0ec}
+.photo-cache-bar span{font-size:10px;line-height:1.4;color:#607267}
+.photo-cache-bar button{flex:none;border:1px solid #dce7dc;border-radius:8px;background:#eef5ee;color:#365e46;padding:8px 10px;font-size:10px;font-weight:650}
+@media(max-width:799px){.photo-cache-bar span{font-size:11px}.photo-cache-bar button{font-size:11px;padding:9px 11px}}
+
 </style>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/svg+xml" href="./icon.svg">
@@ -120,7 +126,7 @@
 <div class="pref-grid"><button class="pref active" data-pref="easy"><b>省力优先</b>少爬升 · 少徒步</button><button class="pref" data-pref="balanced"><b>综合最优</b>效率＋景观</button><button class="pref" data-pref="fast"><b>最快到达</b>优先时间</button></div><button class="primary" id="calculateButton">规划并显示地图路线</button><div id="routeOutput"><div class="warning">已载入周六东门 B 线示例。可修改起终点和途经点。</div></div></div></section>
 <section class="pane" id="detailPane"><div class="section-head"><h2>景点图鉴</h2><p>7 组景点实拍与详细介绍 · 离线可查</p></div><div class="content" id="detailGallery"></div><div class="detail" id="detailContent" hidden></div></section>
 <section class="pane" id="facilityPane"><div class="section-head"><h2>设施服务</h2></div><div class="content"><div class="facility-grid"><button class="facility-card" data-facility="toilet"><b>🚻 卫生间</b><small>查看景区服务区公厕示意点</small></button><button class="facility-card" data-facility="medical"><b>✚ 医疗救护</b><small>查看公开资料提及的医疗服务点</small></button><button class="facility-card" data-facility="transport"><b>↗ 交通站点</b><small>索道、百龙天梯、环保车换乘点</small></button><button class="facility-card" data-facility="service"><b>ℹ 游客服务</b><small>游客中心、广场、博物馆等</small></button></div><div id="nearbyFacilities" class="nearby"><h4>离线设施数据说明</h4><div class="warning">厕所点位多为服务区示意，医疗点来自公开资料或区域定位，不保证当前值守。请以景区现场标识为准。</div></div><div class="facility-note">紧急情况拨打 120 并联系景区工作人员。离线状态下不会自动补充在线地图设施。</div></div></section>
-<section class="pane" id="helpPane"><div class="section-head"><h2>安全与离线</h2></div><div class="content"><div class="summary"><b>可离线查看</b><div class="stats"><span>地图与路线</span><span>景点介绍</span><span>设施提示</span><span>已缓存的实拍照片</span></div></div><p class="detail-text">路线为站点关系示意，不是精确步道轨迹；用时不含排队和停留。高德导航需联网，定位需授权。图片与文字已随网站内置，更新完成后可离线查看。</p><div class="actions"><a class="secondary" href="tel:120" style="text-align:center;text-decoration:none">拨打 120</a><button class="secondary" id="helpFit">恢复全园地图</button></div></div></section>
+<section class="pane" id="helpPane"><div class="section-head"><h2>安全与离线</h2></div><div class="content"><div class="summary"><b>可离线查看</b><div class="stats"><span>地图与路线</span><span>景点介绍</span><span>设施提示</span><span>已缓存的实拍照片</span></div></div><p class="detail-text">路线为站点关系示意，不是精确步道轨迹；用时不含排队和停留。高德导航需联网，定位需授权。7张实拍照片首次联网时自动保存；也可在图鉴页手动保存。保存完成后可离线查看。</p><div class="actions"><a class="secondary" href="tel:120" style="text-align:center;text-decoration:none">拨打 120</a><button class="secondary" id="helpFit">恢复全园地图</button></div></div></section>
 </div></aside>
 <div class="modal" id="pickerModal"><div class="picker"><div class="picker-head"><div class="picker-head-row"><h3 id="pickerTitle">选择地点</h3><button id="closePicker">×</button></div><input class="picker-search" id="pickerSearch" placeholder="搜索地点名称…"></div><div class="picker-cats" id="pickerCats"><button class="active" data-cat="all">全部</button><button data-cat="gate">门票站</button><button data-cat="area">景区片区</button><button data-cat="spot">观景景点</button><button data-cat="transport">交通站点</button><button data-cat="facility">服务设施</button></div><div class="picker-list" id="pickerList"></div></div></div>
 </div>
@@ -207,14 +213,42 @@ const galleryPlaces=[
  {id:'jinbian',key:'jinbian',title:'金鞭溪'}
 ];
 function renderGallery(){
- $('detailGallery').innerHTML='<div class="gallery-grid">'+galleryPlaces.map(item=>{
+ $('detailGallery').innerHTML='<div class="photo-cache-bar"><span id="photoCacheStatus">正在检查离线图片…</span><button id="downloadPhotos" type="button">保存图片</button></div><div class="gallery-grid">'+galleryPlaces.map(item=>{
   const n=nodeMap[item.id],p=photoSet[item.key];
   if(!n||!p)return '';
   return '<article class="gallery-card"><button class="gallery-open" data-gallery-place="'+item.id+'"><img src="'+esc(p.url)+'" alt="'+esc(item.title)+'实拍照片" loading="lazy" decoding="async"><span class="gallery-copy"><b>'+esc(item.title)+'</b><small>'+esc(n.desc)+'</small></span></button><div class="gallery-credit">'+esc(p.credit||'')+' · <a href="'+esc(p.link||p.url)+'" target="_blank" rel="noopener">图片来源</a></div></article>';
  }).join('')+'</div>';
  $('detailGallery').querySelectorAll('[data-gallery-place]').forEach(b=>b.onclick=()=>showDetails(b.dataset.galleryPlace));
+ $('downloadPhotos').onclick=()=>requestPhotoDownload();
+}
+function setPhotoCacheStatus(message){const el=$('photoCacheStatus');if(el)el.textContent=message;}
+function requestPhotoDownload(){
+ if(!('serviceWorker' in navigator)){setPhotoCacheStatus('当前浏览器不支持离线图片保存');return;}
+ setPhotoCacheStatus('正在保存 7 张景点照片…');
+ navigator.serviceWorker.ready.then(reg=>{
+  if(!reg.active){setPhotoCacheStatus('离线缓存尚未启动，请刷新页面');return;}
+  const channel=new MessageChannel();
+  channel.port1.onmessage=event=>{
+   const data=event.data||{};
+   if(data.type==='PHOTOS_CACHED'){
+    const count=Number(data.cached||0),total=Number(data.total||7);
+    setPhotoCacheStatus(count===total?'7 张实拍照片已保存，可离线查看':'已保存 '+count+'/'+total+' 张，请保持联网后重试');
+   }
+  };
+  reg.active.postMessage({type:'DOWNLOAD_PHOTOS'},[channel.port2]);
+ }).catch(()=>setPhotoCacheStatus('暂时无法启动离线缓存，请联网刷新后重试'));
 }
 renderGallery();
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.addEventListener('message',event=>{
+  const data=event.data||{};
+  if(data.type==='PHOTOS_CACHED'){
+   const count=Number(data.cached||0),total=Number(data.total||7);
+   setPhotoCacheStatus(count===total?'7 张实拍照片已保存，可离线查看':'已保存 '+count+'/'+total+' 张，请保持联网后重试');
+  }
+ });
+ window.addEventListener('load',()=>requestPhotoDownload(),{once:true});
+}
 function showDetails(id){const n=nodeMap[id];if(!n)return;$('detailGallery').hidden=true;$('detailContent').hidden=false;selectedId=id;renderMarkers();const p=n.photo?photoSet[n.photo]:null;const art=artSVG(n.photo|| (n.zone==='valley'?'jinbian':'yuan'));const imageBlock=p?'<figure class="photo-figure"><img class="real-photo" src="'+esc(p.url)+'" alt="'+esc(n.short+'实拍照片')+'" loading="lazy" decoding="async" onerror="this.hidden=true;this.nextElementSibling.hidden=false;"><div class="photo-fallback" hidden><div class="art">'+art+'</div></div><figcaption>'+esc(p.caption||'景区实拍参考')+' · '+esc(p.credit||'')+' · <a href="'+esc(p.link||p.url)+'" target="_blank" rel="noopener">图片来源</a></figcaption></figure>':'<div class="art">'+art+'</div><div class="art-caption">离线景观示意图 · 暂无实拍图片</div>';$('detailContent').innerHTML='<button class="gallery-back" id="galleryBack">← 返回景点图鉴</button>'+imageBlock+'<div class="detail-title">'+esc(n.name)+'</div><div class="detail-meta"><span class="tag">'+(categoryLabel[n.type]||'地点')+'</span><span class="tag">'+zoneName(n)+'</span><span class="tag">'+esc(n.elev||'海拔层级参考')+'</span></div><div class="detail-text">'+esc(n.desc||'景区交通与服务设施点位。')+'</div><div class="tip"><b>游览提示：</b>'+esc(n.tips||'以景区现场开放信息为准。')+'<br><b>定位说明：</b>'+esc(n.quality||'地图参考点')+'；'+esc(n.elev||'海拔信息以区域层级表示')+'。</div><div class="detail-actions"><button class="primary-small" id="detailStart">设为起点</button><button id="detailEnd">设为终点</button><button id="detailVia">＋加入途经点</button><button id="detailNear">附近设施</button><a href="https://uri.amap.com/search?keyword='+encodeURIComponent(n.name)+'&city=张家界" target="_blank" rel="noopener">打开高德搜索</a></div><div class="nearby" id="nearbyList"><h4>'+esc(n.short)+'附近服务设施</h4><div class="warning">点击“附近设施”查看周边已标注的卫生间和医疗点。</div></div>';$('detailStart').onclick=()=>{startId=id;updateRouteFields();setTab('route')};$('detailEnd').onclick=()=>{endId=id;updateRouteFields();setTab('route')};$('detailVia').onclick=()=>{if(viaIds.length<12){viaIds.push(id);renderVia();setTab('route')}else alert('最多添加12个途经点')};$('detailNear').onclick=()=>showNearby(id);$('galleryBack').onclick=()=>{$('detailContent').hidden=true;$('detailGallery').hidden=false;selectedId=null;renderMarkers();};fitPoints([n],250);setTab('detail');}
 function showNearby(id){const n=nodeMap[id],all=nodes.filter(x=>['toilet','medical'].includes(x.type)).map(t=>({...t,d:haversine(n,t)*1000})).sort((a,b)=>a.d-b.d).slice(0,8);$('nearbyList').innerHTML=`<h4>${esc(n.short)}附近设施</h4>${all.map(x=>`<div class="nearby-item"><b>${esc(x.name)}</b><span>${x.d<1000?Math.round(x.d)+'米':(x.d/1000).toFixed(1)+'公里'} · ${esc(categoryLabel[x.type])}</span></div>`).join('')}<div class="facility-note">公厕点位为服务区示意，不等同于厕所入口的精确坐标；医疗点当前值守状态需现场确认。</div>`;}
 function showFacility(type){facilityTypeFilter=['toilet','medical','service'].includes(type)?type:'all';const list=nodes.filter(n=>type==='all'?['toilet','medical'].includes(n.type):n.type===type||type==='service'&&n.type==='service'||type==='transport'&&n.type==='transport');$('nearbyFacilities').innerHTML=`<h4>${type==='toilet'?'卫生间':type==='medical'?'医疗救护':type==='transport'?'交通站点':'游客服务'} · ${list.length} 个标记</h4>`+list.map(n=>`<div class="nearby-item"><b><button class="secondary" data-fac="${n.id}">${esc(n.name)}</button></b><span>${zoneName(n)}</span></div>`).join('')+'<div class="facility-note">厕所点位多为服务区示意，医疗点为公开资料或区域定位；现场标识优先。</div>';$('nearbyFacilities').querySelectorAll('[data-fac]').forEach(b=>b.onclick=()=>showDetails(b.dataset.fac));categoryFilter=type==='transport'?'transport':type==='service'?'facility':'facility';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===categoryFilter));renderMarkers();}
