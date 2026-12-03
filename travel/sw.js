@@ -1,4 +1,4 @@
-const CACHE='hunan-travel-pwa-v4';
+const CACHE='hunan-travel-pwa-v5';
 const FILES=['./','./index.html','./zhangjiajie.html','./hunan.html','./manifest.webmanifest','./icon.svg'];
 const IMAGE_MAP={
   './images/yuan.jpg':'https://upload.wikimedia.org/wikipedia/commons/thumb/9/94/Stunning_rock_formations_in_Bailong_%28%E7%99%BD%E9%BE%99%EF%BC%89Yuanjiajie_%EF%BC%88%E8%A2%81%E5%AE%B6%E7%95%8C%EF%BC%89scenic_area.jpg/1280px-Stunning_rock_formations_in_Bailong_%28%E7%99%BD%E9%BE%99%EF%BC%89Yuanjiajie_%EF%BC%88%E8%A2%81%E5%AE%B6%E7%95%8C%EF%BC%89scenic_area.jpg',
@@ -10,16 +10,28 @@ const IMAGE_MAP={
   './images/tenmile.jpg':'https://upload.wikimedia.org/wikipedia/commons/thumb/e/eb/%E6%AD%A6%E9%99%B5%E6%BA%90%E6%99%AF%E5%8C%BA%E5%8D%81%E9%87%8C%E7%94%BB%E5%BB%8A%E9%A3%8E%E5%85%89_-_panoramio_%282%29.jpg/960px-%E6%AD%A6%E9%99%B5%E6%BA%90%E6%99%AF%E5%8C%BA%E5%8D%81%E9%87%8C%E7%94%BB%E5%BB%8A%E9%A3%8E%E5%85%89_-_panoramio_%282%29.jpg'
 };
 async function cacheImage(cache,path,url){
+  const key=new Request(new URL(path,self.registration.scope));
+  try{if(await cache.match(key))return true;}catch(error){}
+  let response=null;
   try{
-    const response=await fetch(url,{mode:'no-cors',cache:'reload'});
-    if(response)await cache.put(new Request(new URL(path,self.registration.scope)),response);
-  }catch(error){}
+    response=await fetch(url,{mode:'cors',cache:'reload'});
+    if(!response.ok)throw new Error('Photo request failed');
+  }catch(error){
+    try{response=await fetch(url,{mode:'no-cors',cache:'reload'});}catch(fallbackError){return false;}
+  }
+  if(!response||(response.type!=='opaque'&&!response.ok))return false;
+  try{await cache.put(key,response.clone());return !!(await cache.match(key));}catch(error){return false;}
+}
+async function downloadPhotos(){
+  const cache=await caches.open(CACHE);
+  const results=await Promise.all(Object.entries(IMAGE_MAP).map(async([path,url])=>({path,ok:await cacheImage(cache,path,url)})));
+  return {total:results.length,cached:results.filter(x=>x.ok).length,failed:results.filter(x=>!x.ok).map(x=>x.path)};
 }
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
     await cache.addAll(FILES);
-    await Promise.all(Object.entries(IMAGE_MAP).map(([path,url])=>cacheImage(cache,path,url)));
+    await downloadPhotos();
     await self.skipWaiting();
   })());
 });
@@ -30,6 +42,18 @@ self.addEventListener('activate',event=>{
       .then(()=>self.clients.claim())
   );
 });
+self.addEventListener('message',event=>{
+  if(event.data?.type!=='DOWNLOAD_PHOTOS')return;
+  event.waitUntil(downloadPhotos().then(result=>{
+    const payload={type:'PHOTOS_CACHED',...result};
+    if(event.ports&&event.ports[0])event.ports[0].postMessage(payload);
+    else event.source?.postMessage(payload);
+  }).catch(()=>{
+    const payload={type:'PHOTOS_CACHED',total:Object.keys(IMAGE_MAP).length,cached:0,failed:Object.keys(IMAGE_MAP)};
+    if(event.ports&&event.ports[0])event.ports[0].postMessage(payload);
+    else event.source?.postMessage(payload);
+  }));
+});
 self.addEventListener('fetch',event=>{
   const request=event.request;
   const url=new URL(request.url);
@@ -39,12 +63,10 @@ self.addEventListener('fetch',event=>{
     if(cached)return cached;
     const relative='./'+url.pathname.split('/travel/').pop();
     if(IMAGE_MAP[relative]){
-      try{
-        const response=await fetch(IMAGE_MAP[relative],{mode:'no-cors'});
-        const cache=await caches.open(CACHE);
-        await cache.put(request,response.clone());
-        return response;
-      }catch(error){}
+      const cache=await caches.open(CACHE);
+      await cacheImage(cache,relative,IMAGE_MAP[relative]);
+      const saved=await cache.match(request);
+      if(saved)return saved;
     }
     try{
       const response=await fetch(request);
