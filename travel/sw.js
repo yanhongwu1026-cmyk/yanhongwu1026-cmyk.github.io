@@ -37,7 +37,7 @@ self.addEventListener('message',event=>{
     if(event.ports&&event.ports[0])event.ports[0].postMessage(payload);
     else event.source?.postMessage(payload);
   }).catch(()=>{
-    const payload={type:'PHOTOS_CACHED',total:Object.keys(IMAGE_MAP).length,cached:0,failed:Object.keys(IMAGE_MAP)};
+    const payload={type:'PHOTOS_CACHED',total:PHOTO_FILES.length,cached:0,failed:PHOTO_FILES};
     if(event.ports&&event.ports[0])event.ports[0].postMessage(payload);
     else event.source?.postMessage(payload);
   }));
