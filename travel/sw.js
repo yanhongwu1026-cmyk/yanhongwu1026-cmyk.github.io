@@ -1,4 +1,4 @@
-const CACHE='hunan-travel-pwa-v8';
+const CACHE='hunan-travel-pwa-v9';
 const FILES=['./','./index.html','./zhangjiajie.html','./hunan.html','./manifest.webmanifest','./icon.svg','./images/yuan.jpg','./images/tianzi.jpg','./images/yang.jpg','./images/huang.jpg','./images/jinbian.jpg','./images/bailong.jpg','./images/tenmile.jpg'];
 const PHOTO_FILES=['./images/yuan.jpg','./images/tianzi.jpg','./images/yang.jpg','./images/huang.jpg','./images/jinbian.jpg','./images/bailong.jpg','./images/tenmile.jpg'];
 async function downloadPhotos(){
@@ -18,7 +18,7 @@ async function downloadPhotos(){
 self.addEventListener('install',event=>{
   event.waitUntil((async()=>{
     const cache=await caches.open(CACHE);
-    await cache.addAll(FILES);
+    await cache.addAll(FILES.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})));
     await downloadPhotos();
     await self.skipWaiting();
   })());
@@ -47,7 +47,19 @@ self.addEventListener('fetch',event=>{
   const url=new URL(request.url);
   if(url.origin!==self.location.origin||request.method!=='GET')return;
   event.respondWith((async()=>{
-    const cached=await caches.match(request);
+    const cache=await caches.open(CACHE);
+    if(request.mode==='navigate'){
+      const canonical=new URL(request.url);canonical.search='';canonical.hash='';
+      const controller=new AbortController();
+      const timeout=setTimeout(()=>controller.abort(),1600);
+      try{
+        const fresh=await fetch(request,{cache:'reload',signal:controller.signal});
+        if(fresh.ok){await cache.put(canonical.href,fresh.clone());return fresh;}
+      }catch(error){}finally{clearTimeout(timeout);}
+      const saved=await cache.match(canonical.href);
+      if(saved)return saved;
+    }
+    const cached=await cache.match(request);
     if(cached)return cached;
     try{
       const response=await fetch(request);
