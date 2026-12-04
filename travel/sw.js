@@ -1,4 +1,4 @@
-const CACHE='hunan-travel-pwa-v12';
+const CACHE='hunan-travel-pwa-v13';
 const FILES=['./','./index.html','./zhangjiajie.html','./hunan.html','./manifest.webmanifest','./icon.svg','./images/yuan.jpg','./images/tianzi.jpg','./images/yang.jpg','./images/huang.jpg','./images/jinbian.jpg','./images/bailong.jpg','./images/tenmile.jpg'];
 const PHOTO_FILES=['./images/yuan.jpg','./images/tianzi.jpg','./images/yang.jpg','./images/huang.jpg','./images/jinbian.jpg','./images/bailong.jpg','./images/tenmile.jpg'];
 async function downloadPhotos(){
