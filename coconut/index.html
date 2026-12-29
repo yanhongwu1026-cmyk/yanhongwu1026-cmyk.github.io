@@ -131,7 +131,7 @@ html:not(.lang-en) .hero-sub{font-size:16px;letter-spacing:.03em}
  --green:#155540;--gold:#ad6b1e;--red:#ae3218;--blue:#185477;--good:#146245;
  --leaf:#0c251b;--rust:#a33517;--earth:#80531b;--wheat:#f4d89d;
  --display:Cormorant,"Songti SC","Noto Serif CJK SC",Georgia,serif;
- --voyage:url("assets/voyage.webp");--insets:url("assets/plates.webp");
+ --voyage:url("assets/macaw.webp");--insets:url("assets/plates.webp");
 }
 body{background:var(--bg);font-size:14px;line-height:1.6}
 ::selection{background:#f4cc83;color:#122a20}
@@ -406,6 +406,137 @@ html:not(.lang-en) .hero-sub{font-size:clamp(15px,1.45cqw,22px);line-height:1.45
 }
 @media print{#navToggle{display:none}}
 </style>
+<style>
+/* Spacious reading layout */
+body{font-size:16px;line-height:1.65}
+.sidebar{background:#06251b}
+.sidebar:before,.sidebar:after{display:none}
+.brand{margin-bottom:24px;padding-bottom:26px}
+.brand small{font-size:12px}
+.nav,.lang-en .nav{display:flex;align-items:baseline;gap:12px;line-height:1.4;padding:14px 10px;letter-spacing:0;font-size:15px;margin:2px 0;word-spacing:0}
+.nav i{font:500 12px/1.4 Arial,sans-serif;letter-spacing:.04em;color:#ddbc7e}
+.nav.active i{color:inherit}
+.nav.active{background:#f1d79f;box-shadow:none}
+.nav[data-tab=sim],.nav[data-tab=sources]{margin-top:26px}
+.nav[data-tab=sim]:before,.nav[data-tab=sources]:before{content:"";position:absolute;top:-15px;background:#eed49540;height:1px;left:6px;right:6px}
+.top .eyebrow{color:#385449;font-size:12px;letter-spacing:.105em}
+.top{border:0;padding-block:16px}
+.status,.language-switch{font-size:14px}
+.main:has(#home.active) #activeLabel{display:none}
+.hero{margin-top:0;background:#002013;padding:4.5cqw 4.6cqw;min-height:40cqw}
+.hero:before{background:var(--voyage) right bottom / 100% auto no-repeat}
+.hero:after{display:none}
+.hero-copy{width:56%;max-width:unset}
+.hero h1:lang(en){font-size:6.35cqw;letter-spacing:-.041em;line-height:.99;text-transform:none;margin:0 0 2.05cqw;text-wrap:nowrap;color:#fff0cd}
+html:not(.lang-en) .hero h1{font-size:5.55cqw;line-height:1.15;margin:0 0 2.1cqw}
+.hero p{font-size:clamp(17px,1.7cqw,24px);line-height:1.55;max-width:25em;text-wrap:balance;color:#f5ebd2;text-shadow:none;margin:0 0 2.8cqw}
+.hero p:lang(zh){max-width:19em;line-height:1.85}
+.hero-buttons{gap:clamp(16px,2.3cqw,38px);align-items:center}
+.hero .btn,.hero .btn.alt{font-size:clamp(15px,1.4cqw,19px);padding:.72em 1.28em;line-height:1.4;white-space:nowrap;min-height:44px}
+.hero .btn.alt{display:inline-flex;align-items:center;gap:10px;border:0;background:transparent;color:#f8e4b2;padding-inline:0}
+.hero .btn.alt:after{content:"→";font-family:'DejaVu Sans',sans-serif}
+.hero .btn.alt:hover{color:#fff7d3;background:none;text-decoration:underline;text-underline-offset:5px}
+.facts-title{font:700 clamp(25px,2.5cqw,38px)/1.2 var(--display);letter-spacing:-.02em;margin:clamp(26px,3.2cqw,48px) 0 16px}
+.facts-title:lang(zh){font-size:clamp(20px,2cqw,30px);letter-spacing:.06em}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid #bba981;padding:24px 0}
+.fact{min-width:0;padding:0 1.85cqw;border-inline-start:1px solid #ccbd9e}
+.fact:first-child{padding-left:0;border:0}.fact:last-child{padding-right:0}
+.fact summary{list-style:none;cursor:pointer;position:relative}
+.fact summary::-webkit-details-marker{display:none}
+.fact summary:after{content:"+";position:absolute;right:0;top:.28em;color:#77542e;font:400 22px/1.1 Arial}
+.fact[open] summary:after{content:"−"}
+.fact summary:hover .caption{color:#9e391b}
+.amount{display:block;color:#0e3929;font:700 clamp(30px,3.65cqw,59px)/1.1 var(--display);letter-spacing:-.035em}
+.amount:lang(zh){font-size:clamp(26px,3.15cqw,44px)}
+.caption{display:block;font-size:clamp(15px,1.44cqw,20px);color:#2a4136;line-height:1.43;margin-top:10px;text-wrap:pretty}
+.explanation{margin-top:14px}
+.explanation .step,.lang-en .explanation .step{font-size:15px;line-height:1.65;background:none;border:none;padding:0}
+.explanation .step b{font-size:16px}
+.explanation .flow{gap:14px}
+.explanation .note{margin-top:20px}
+.section-head .sub{font-size:16px;line-height:1.65}
+.card h3,.lang-en .card h3{font-size:clamp(24px,2.3cqw,32px)}
+.note,.card .note,.toolbar label,.field label,.tablewrap th,.tablewrap td,.legend,.kv,.product-meta,.btn.small,.chartrow,.lang-en .chartrow,.mix-row,.delta-row,.callout{font-size:14px;line-height:1.55}
+.field input,.field select,.toolbar select,.toolbar input{font-size:15px}
+@media screen and (min-width:731px) and (max-width:1100px){
+ .nav,.lang-en .nav{font-size:14px;gap:8px;padding-inline:6px}
+}
+@media screen and (max-height:700px) and (min-width:731px){
+ .nav,.lang-en .nav{padding-block:10px}
+ .brand{padding-bottom:14px;margin-bottom:12px}
+}
+@media screen and (max-width:730px){
+ .brand{margin-bottom:0;padding-bottom:9px}
+ .brand small{font-size:11px}
+ .nav,.lang-en .nav{font-size:14px;gap:8px;padding:11px 6px;margin:0}
+ .nav i{font-size:11px}
+ .nav[data-tab=sim]:before,.nav[data-tab=sources]:before{display:none}
+ .top .eyebrow{font-size:10px}
+ .top{padding-block:12px}
+}
+@container(max-width:960px){
+ .hero{padding:4cqw;min-height:43cqw}
+ .hero:before{background-size:auto 100%;background-position:86% bottom}
+ .hero .btn,.hero .btn.alt{font-size:14px}
+ .hero .btn{padding-inline:1.05em}
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:27px}
+ .fact{padding-inline:3.6cqw}
+ .fact:nth-child(odd){padding-left:0;border:0}
+ .fact:nth-child(even){padding-right:0}
+ .amount{font-size:clamp(30px,5cqw,41px)}
+ .amount:lang(zh){font-size:clamp(26px,4.4cqw,37px)}
+}
+@container(max-width:760px){
+ .hero{min-height:0;padding:5.8cqw 5.8cqw 49cqw}
+ .hero:before{background-size:auto 53cqw;background-position:right bottom;mask-image:linear-gradient(0deg,black 45cqw,transparent 53cqw)}
+ .hero-copy{width:100%}
+ .hero h1:lang(en){font-size:10.1cqw;margin-bottom:4cqw}
+ html:not(.lang-en) .hero h1{font-size:8.5cqw;margin-bottom:4cqw}
+ .hero p{font-size:clamp(16px,3.9cqw,20px);margin-bottom:4.7cqw}
+ .hero-buttons{gap:4cqw}
+ .hero .btn,.hero .btn.alt{font-size:clamp(14px,3.2cqw,16px)}
+ .hero .btn.alt{gap:5px}
+ .section-head .sub{font-size:15px}
+ .top .eyebrow{font-size:11px;letter-spacing:.08em}
+ .status{font-size:12px}
+}
+@container(max-width:500px){
+ .hero{padding:7cqw 5.2cqw 63cqw}
+ .hero:before{background-size:auto 66cqw;mask-image:linear-gradient(0deg,black 60cqw,transparent 66cqw)}
+ .hero p{text-wrap:pretty}
+ .hero .btn{padding-inline:10px}
+ .fact{padding-inline:3.2cqw}
+ .amount{font-size:7.65cqw}
+ .amount:lang(zh){font-size:6.8cqw}
+ .fact summary:after{font-size:18px;top:0}
+ .caption{font-size:14px}
+ .fact .note{font-size:14px}
+ .top .eyebrow{font-size:10px;max-width:65%}
+ .top .language-switch{font-size:13px}
+ .chartrow,.lang-en .chartrow,.mix-row,.delta-row{font-size:13px}
+}
+@container(max-width:350px){
+ .hero .btn,.hero .btn.alt{font-size:13px}
+ .hero .btn.alt:after{display:none}
+ .hero-buttons{gap:10px}
+ .hero .btn{padding-inline:7px}
+}
+.hero p{white-space:pre-line;text-wrap:pretty;max-width:none}
+.hero p:lang(zh){max-width:none}
+.fact summary:focus-visible{outline:2px solid #956329;outline-offset:4px}
+@container(max-width:760px){
+ .hero{padding-bottom:56cqw}
+ .hero p{white-space:normal;text-wrap:balance;max-width:29em}
+ .hero p:lang(zh){white-space:pre-line}
+}
+@container(max-width:500px){
+ .hero{padding-bottom:71cqw}
+ .amount{letter-spacing:-.04em}
+}
+@media screen and (min-width:731px) and (max-width:1100px){
+ .nav,.lang-en .nav{padding-inline:5px;font-size:13.7px}
+}
+</style>
 </head>
 <body>
 <div class="shell">
@@ -418,34 +549,33 @@ html:not(.lang-en) .hero-sub{font-size:clamp(15px,1.45cqw,22px);line-height:1.45
     <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#b09268"/><circle cx="30" cy="30" r="22" fill="#e2c9a2"/><circle cx="30" cy="30" r="17" fill="#fff8e7"/><circle cx="30" cy="30" r="11" fill="#a7c7bc"/></svg>
     <div><b>Coconut<br>Economics Lab</b><small>Independent research</small></div>
   </div>
-  <div class="navlabel">Discover / 研究证据</div>
-  <button class="nav active" data-tab="home">01 研究首页<span>Research overview</span></button>
-  <button class="nav" data-tab="atlas">02 全球贸易图谱<span>Interactive world map</span></button>
-  <button class="nav" data-tab="market">03 市场情报与校准<span>Market calibration</span></button>
-  <div class="navlabel">Model / 模型实验</div>
-  <button class="nav" data-tab="sim">04 需求冲击实验<span>Joint-product equilibrium</span></button>
-  <button class="nav" data-tab="invest">05 加工投资<span>Processing economics</span></button>
-  <button class="nav" data-tab="dividend">06 农户红利<span>Farmer dividend</span></button>
-  <button class="nav" data-tab="custom">07 自定义商品实验室<span>Universal commodity lab</span></button>
-  <div class="navlabel">Research / 研究档案</div>
-  <button class="nav" data-tab="sources">08 方法与资料<span>Methods & sources</span></button>
-  <div class="sidefoot">Business of Food<br>International Development Economics<br><br>Offline-ready HTML research tool</div>
+  <button class="nav active" data-tab="home"><i aria-hidden="true">01</i>研究首页</button>
+<button class="nav" data-tab="atlas"><i aria-hidden="true">02</i>贸易图谱</button>
+<button class="nav" data-tab="market"><i aria-hidden="true">03</i>市场数据</button>
+<button class="nav" data-tab="sim"><i aria-hidden="true">04</i>需求模拟</button>
+<button class="nav" data-tab="invest"><i aria-hidden="true">05</i>加工投资</button>
+<button class="nav" data-tab="dividend"><i aria-hidden="true">06</i>农户分红</button>
+<button class="nav" data-tab="custom"><i aria-hidden="true">07</i>商品实验室</button>
+<button class="nav" data-tab="sources"><i aria-hidden="true">08</i>方法与资料</button>
 </aside>
 <main class="main">
-  <div class="top"><div class="eyebrow">Around the World in One Coconut / Research Lab</div><div class="top-actions"><span class="status" id="activeLabel">当前模型：椰子</span><button id="langToggle" class="language-switch" type="button" aria-label="Switch to English"><span class="language-globe" aria-hidden="true">◎</span><span id="languageText">EN</span></button></div></div>
+  <div class="top"><div class="eyebrow">食品与发展经济学</div><div class="top-actions"><span class="status" id="activeLabel">当前模型：椰子</span><button id="langToggle" class="language-switch" type="button" aria-label="Switch to English"><span class="language-globe" aria-hidden="true">◎</span><span id="languageText">EN</span></button></div></div>
 
-  <section class="section active" id="home"><div class="hero"><div class="hero-copy"><div class="eyebrow">Independent research · Food &amp; development economics</div><h1>Around the World<br>in One Coconut</h1><h2>一颗椰子的环球旅行</h2><span class="hero-sub">From China's Coconut Latte to Global Demand Complementarity</span><p>从中国的一杯生椰拿铁出发，探索全球市场如何共同创造一颗椰子的价值，以及这些价值如何惠及农业生产者。</p><div class="hero-buttons"><button class="btn" data-go="atlas">探索全球贸易图谱 ↗</button><button class="btn alt" data-go="sim">进入需求冲击实验</button></div></div><svg class="hero-art" viewBox="0 0 430 330" aria-hidden="true"><g fill="none" stroke="#c1b082" opacity=".30"><circle cx="235" cy="164" r="142"/><ellipse cx="235" cy="164" rx="84" ry="142"/><ellipse cx="235" cy="164" rx="142" ry="54"/><ellipse cx="235" cy="164" rx="142" ry="110"/><path d="M93 164H377M235 22V306"/><path stroke-dasharray="4 5" d="M93 120Q225 -30 369 104M121 251Q238 356 356 199M95 143Q242 245 371 145"/></g><g transform="translate(235 163) rotate(-17)"><ellipse cx="0" cy="14" rx="99" ry="85" fill="#092d24" opacity=".32"/><ellipse rx="101" ry="89" fill="#93734d" stroke="#d4ad71" stroke-width="1.5"/><ellipse rx="87" ry="76" fill="#bb9862"/><ellipse rx="70" ry="61" fill="#f4e8cd"/><ellipse rx="49" ry="43" fill="#b0cec1"/><ellipse rx="43" ry="37" fill="#83aaa0" opacity=".42"/><path d="M-91 -18Q-48 -84 25 -75M-89 23Q-45 78 40 75M-71 -37Q-38 -73 17 -67" fill="none" stroke="#d9bb89" stroke-width="2" opacity=".8"/></g></svg></div><div class="chapter-label">Market snapshot / 市场事实</div><div class="grid four home-metrics">
-      <div class="card"><span class="pill">Observed</span><div class="metric">21亿+</div><h3>生椰拿铁累计销量</h3><p class="note">瑞幸截至 2026-05-31 的官方披露，用来刻画中国端消费规模。<a href="#" data-go="sources">S1</a></p></div>
-      <div class="card"><span class="pill">Observed</span><div class="metric">45.1%</div><h3>中国占菲律宾液态椰浆出口量</h3><p class="note">2026 年 1 月，中国为菲律宾液态椰浆最大市场。<a href="#" data-go="atlas">查看世界图谱</a></p></div>
-      <div class="card"><span class="pill">Observed</span><div class="metric">US$4.125bn</div><h3>菲律宾 2025 椰子产品出口额</h3><p class="note">全年出口外汇收入，作为产业价值总量参考。<a href="#" data-go="sources">S6</a></p></div>
-      <div class="card"><span class="pill">Observed</span><div class="metric">−23.2%</div><h3>印尼椰壳木炭价格变动</h3><p class="note">ICC 报告显示 2026 年 1 月到 7 月印尼价格由 923 降至 709 美元/吨。<a href="#" data-go="market">查看校准</a></p></div>
-    </div>
-    <div class="card" style="margin-top:15px"><h3>研究逻辑 / Research logic</h3><div class="flow"><div class="step"><b>01 中国需求</b><br>中国饮品与食品创新提升椰肉相关需求。</div><div class="arrow">→</div><div class="step"><b>02 联合供给</b><br>同一颗椰子同时产出椰浆、椰子水、壳类与纤维。</div><div class="arrow">→</div><div class="step"><b>03 全球市场</b><br>多国产业对不同联合产品的需求改变相对价格与市场容量。</div><div class="arrow">→</div><div class="step"><b>04 包容性增长</b><br>加工地点、收益分配与供给弹性决定价值是否回流农户和地区经济。</div></div><p class="note">本平台把公开统计、贸易方向和结构化模型整合到同一界面：数据用于校准，模型用于解释机制，情景实验用于比较加工策略与收益分配方案。</p></div>
+  <section class="section active" id="home"><div class="hero"><div class="hero-copy"><h1>Around the World<br>in One Coconut</h1>
+<p>一杯生椰拿铁用的是椰浆。
+剩下的椰子水和椰壳，谁来买？</p>
+<div class="hero-buttons"><button class="btn" data-go="atlas">探索贸易图谱</button><button class="btn alt" data-go="sim">模拟需求变化</button></div></div></div><div class="facts-title">市场数据一览</div>
+<div class="facts"><details class="fact"><summary><span class="amount">21亿+</span><span class="caption">瑞幸生椰拿铁累计销量</span></summary><p class="note">瑞幸截至 2026-05-31 的官方披露，用来刻画中国端消费规模。<a href="#" data-go="sources">S1</a></p></details>
+<details class="fact"><summary><span class="amount">45.1%</span><span class="caption">中国占菲律宾液态椰浆出口的份额</span></summary><p class="note">2026 年 1 月，中国为菲律宾液态椰浆最大市场。<a href="#" data-go="atlas">查看世界图谱</a></p></details>
+<details class="fact"><summary><span class="amount">US$4.125bn</span><span class="caption">菲律宾椰子产品出口额，2025 年</span></summary><p class="note">全年出口外汇收入，作为产业价值总量参考。<a href="#" data-go="sources">S6</a></p></details>
+<details class="fact"><summary><span class="amount">−23.2%</span><span class="caption">印尼椰壳木炭价格变动，2026 年 1 至 7 月</span></summary><p class="note">ICC 报告显示 2026 年 1 月到 7 月印尼价格由 923 降至 709 美元/吨。<a href="#" data-go="market">查看校准</a></p></details>
+</div>
+<div class="card explanation"><h3>一颗椰子，多个市场</h3><div class="flow"><div class="step"><b>01 中国需求</b><br>中国饮品与食品创新提升椰肉相关需求。</div><div class="arrow">→</div><div class="step"><b>02 联合供给</b><br>同一颗椰子同时产出椰浆、椰子水、壳类与纤维。</div><div class="arrow">→</div><div class="step"><b>03 全球市场</b><br>多国产业对不同联合产品的需求改变相对价格与市场容量。</div><div class="arrow">→</div><div class="step"><b>04 包容性增长</b><br>加工地点、收益分配与供给弹性决定价值是否回流农户和地区经济。</div></div><p class="note">本平台把公开统计、贸易方向和结构化模型整合到同一界面：数据用于校准，模型用于解释机制，情景实验用于比较加工策略与收益分配方案。</p></div>
 
   </section>
 
   <section class="section" id="atlas">
-    <div class="section-head"><div class="eyebrow">02 / Interactive evidence</div><h2>全球贸易图谱</h2><p class="sub">以菲律宾 2026 年 1 月分产品出口目的地为底层数据，并在世界地图上标出参与贸易的国家与贸易方向。所有航线按商品代表色编码，点击国家、线路或商品可查看详细信息。</p></div>
+    <div class="section-head"><div class="eyebrow">02 / Interactive evidence</div><h2>全球贸易图谱</h2><p class="sub">点击国家、航线或商品，查看菲律宾 2026 年 1 月的椰子产品出口数据。</p></div>
     <div class="card world-card">
       <div class="toolbar">
         <label for="atlasSelect">产品筛选</label>
@@ -480,7 +610,7 @@ html:not(.lang-en) .hero-sub{font-size:clamp(15px,1.45cqw,22px);line-height:1.45
   </section>
 
   <section class="section" id="market">
-    <div class="section-head"><div class="eyebrow">03 / Market calibration</div><h2>市场情报与模型校准</h2><p class="sub">用 2025—2026 年公开价格、出口量和农户端价格校准平台默认参数，再把这些参数输入联合产品市场模型。</p></div>
+    <div class="section-head"><div class="eyebrow">03 / Market calibration</div><h2>市场情报与模型校准</h2><p class="sub">模型用 2025 至 2026 年的市场价格、出口量和农户售价设定初始参数。</p></div>
     <div class="grid two">
       <div class="card"><h3>椰壳木炭价格 · 2026 年 1 月 / 7 月</h3><div id="priceChart"></div><p class="note">ICC 市场报告，单位：美元/吨。<a href="#" data-go="sources">S5</a></p></div>
       <div class="card"><h3>菲律宾椰子产品出口量 · 2024 / 2025</h3><div id="exportChart"></div><p class="note">UCAP 基于 PSA 公布的年度出口量。单位：吨。<a href="#" data-go="sources">S6</a></p></div>
@@ -489,7 +619,7 @@ html:not(.lang-en) .hero-sub{font-size:clamp(15px,1.45cqw,22px);line-height:1.45
   </section>
 
   <section class="section" id="sim">
-    <div class="section-head"><div class="eyebrow">04 / Calibrated model</div><h2>全球需求冲击实验</h2><p class="sub">椰子情景引擎采用 2025—2026 公开价格和成分资料作为参考基准，并保留可编辑的成本与弹性假设。你可以改变主产品需求冲击、非主产品需求冲击和供给约束，观察农户、加工企业和其他国家买方的结果如何变化。</p></div>
+    <div class="section-head"><div class="eyebrow">04 / Calibrated model</div><h2>全球需求冲击实验</h2><p class="sub">调整需求和供给约束，比较农户、加工企业和买方的收益变化。成本和弹性假设均可修改。</p></div>
     <div class="grid two">
       <div class="card"><h3>编辑产出与市场参数</h3><div class="products-list" id="prodEditor"></div><div class="toolbar" style="margin-top:12px"><button class="btn alt small" id="resetShocks">清零需求冲击</button><button class="btn small" id="simCSV">导出情景结果</button></div></div>
       <div class="card"><h3>共赢条件地图</h3><div id="heatMap"></div></div>
@@ -498,19 +628,19 @@ html:not(.lang-en) .hero-sub{font-size:clamp(15px,1.45cqw,22px);line-height:1.45
   </section>
 
   <section class="section" id="invest">
-    <div class="section-head"><div class="eyebrow">05 / Processing economics</div><h2>一颗原料在哪里被打开？</h2><p class="sub">以当前模型的情景产量与产品价格作为参照，比较原料出口、单品加工和综合加工三种方案，回答加工地点与加工深度如何改变本地留存价值。</p></div>
+    <div class="section-head"><div class="eyebrow">05 / Processing economics</div><h2>一颗原料在哪里被打开？</h2><p class="sub">直接出口、单品加工、综合加工，哪种方式能让更多收益留在当地？</p></div>
     <div class="card"><div class="model-editor" id="invEditor"></div></div>
     <div id="invResult" style="margin-top:15px"></div>
   </section>
 
   <section class="section" id="dividend">
-    <div class="section-head"><div class="eyebrow">06 / Inclusive growth</div><h2>农户收益分享实验</h2><p class="sub">在综合加工产生额外经济剩余的前提下，测算什么样的分成比例既能让农户增收，也能保留企业继续投资的动力。</p></div>
+    <div class="section-head"><div class="eyebrow">06 / Inclusive growth</div><h2>农户收益分享实验</h2><p class="sub">加工带来的额外收益如何分配，才能让农户增收，也让企业愿意继续投资？</p></div>
     <div class="card"><div class="model-editor" id="divEditor"></div></div>
     <div id="divResult" style="margin-top:15px"></div>
   </section>
 
   <section class="section" id="custom">
-    <div class="section-head"><div class="eyebrow">07 / Universal commodity lab</div><h2>自定义商品实验室</h2><p class="sub">把椰子替换为任何存在相对稳定联合产出的商品。你可以直接使用鸡、鸡蛋、可可、乳品预设，也可以自行录入数据，让模型估计替换商品的大致价格传导与收益变化。</p></div>
+    <div class="section-head"><div class="eyebrow">07 / Universal commodity lab</div><h2>自定义商品实验室</h2><p class="sub">选择预设商品或输入自己的数据，比较联合产品的价格和收益变化。</p></div>
     <div class="grid two">
       <div class="card"><h3>选择研究对象</h3><div class="toolbar"><select id="presetPick"><option value="coconut">椰子</option><option value="chicken">鸡</option><option value="egg">鸡蛋</option><option value="cocoa">可可</option><option value="milk">乳品</option></select><button class="btn alt small" id="loadPreset">载入预设</button><button class="btn alt small" id="savePreset">保存 JSON</button><button class="btn alt small" id="loadJSONBtn">导入 JSON</button><input type="file" id="jsonFile" accept="application/json" style="display:none"></div><div class="model-editor" id="modelEditor"></div></div>
       <div class="card"><h3>联合产品、市场与需求</h3><div class="products-list" id="customProducts"></div><div class="toolbar" style="margin-top:12px"><button class="btn alt small" id="addProd">新增联合产品</button><button class="btn small" id="applyCustom">应用到全平台</button></div><p class="note">适合用于鸡胸肉 / 鸡翅 / 鸡爪、蛋白 / 蛋黄、可可脂 / 可可粉等联合产出结构。鸡、鸡蛋、可可、乳品预设均为演示情景；可按实际产业数据替换。平台按照输入的产出比例、价格和弹性给出估计结果。</p></div>
@@ -519,7 +649,7 @@ html:not(.lang-en) .hero-sub{font-size:clamp(15px,1.45cqw,22px);line-height:1.45
   </section>
 
   <section class="section" id="sources">
-    <div class="section-head"><div class="eyebrow">08 / Methods & sources</div><h2>研究方法与资料</h2><p class="sub">本页集中列出平台所用的关键公开资料、默认模型公式和模型自检结果。</p></div>
+    <div class="section-head"><div class="eyebrow">08 / Methods & sources</div><h2>研究方法与资料</h2><p class="sub">查阅数据来源、模型公式和自检结果。</p></div>
     <div class="grid two">
       <div class="card"><h3>均衡模型 / Joint production</h3><p class="en-formula">设 <i>q</i> 为原料加工量，<i>a<sub>i</sub></i> 为每单位原料对应的联合产品产出，则第 <i>i</i> 个产品供给为 <i>x<sub>i</sub>=a<sub>i</sub>q</i>。需求端采用线性逆需求的弹性近似，农户供给端采用常弹性形式。加工企业在竞争性条件下扩张到联合产品边际收入之和等于原料边际采购成本加单位加工成本的位置。平台输出农户生产者剩余、加工经营剩余和各需求市场的消费者剩余变化。</p><p class="zh-formula">设定原料加工量与每单位原料的联合产品产出系数。每种产品的供给量等于其产出系数乘以原料加工量。需求端采用线性逆需求的弹性近似，农户供给端采用常弹性形式。加工企业在竞争性条件下扩张到联合产品边际收入之和等于原料边际采购成本加单位加工成本的位置。平台输出农户生产者剩余、加工经营剩余和各需求市场的消费者剩余变化。</p><div class="callout">研究重点是解释：当中国的主需求变化时，联合产品供给如何传导到其他市场，以及这种传导在什么条件下能同时改善农户、加工企业与下游买方的结果。</div></div>
       <div class="card"><h3>数据来源 / Evidence register</h3><div class="tablewrap"><table><thead><tr><th>编号</th><th>资料</th><th>用途</th></tr></thead><tbody id="srcTable"></tbody></table></div></div>
@@ -912,7 +1042,8 @@ function translateChinese(s){
   if(Object.hasOwn(zhTranslations,trim))return s.replace(trim,zhTranslations[trim]);
   return s.replace(zhPattern,k=>zhTranslations[k]).replace(/US\$([\d,.]+)/g,'$1美元').replace(/(20\d{2})Q([1-4])/g,'$1年第$2季度');
 }
-function localized(s){return language==='en'?translateText(s):translateChinese(s)}
+const conciseLabels={"研究首页": "Overview", "贸易图谱": "Trade Atlas", "市场数据": "Market Data", "需求模拟": "Demand Simulator", "加工投资": "Processing", "农户分红": "Farmer Dividend", "商品实验室": "Commodity Lab", "方法与资料": "Methods & Sources", "食品与发展经济学": "Food & Development Economics", "一杯生椰拿铁用的是椰浆。\n剩下的椰子水和椰壳，谁来买？": "China’s cafés buy coconut milk for lattes.\nWho buys the rest of the coconut?", "探索贸易图谱": "Explore the atlas", "模拟需求变化": "Simulate demand", "市场数据一览": "Market snapshot", "瑞幸生椰拿铁累计销量": "Coconut lattes sold by Luckin", "中国占菲律宾液态椰浆出口的份额": "China’s share of Philippine liquid coconut milk exports", "菲律宾椰子产品出口额，2025 年": "Philippine coconut exports in 2025", "印尼椰壳木炭价格变动，2026 年 1 至 7 月": "Indonesian shell charcoal prices, Jan–Jul 2026", "一颗椰子，多个市场": "One coconut, many markets", "点击国家、航线或商品，查看菲律宾 2026 年 1 月的椰子产品出口数据。": "Select a country, route or product to see Philippine coconut exports in January 2026.", "模型用 2025 至 2026 年的市场价格、出口量和农户售价设定初始参数。": "The model uses market prices, export volumes and farmgate prices from 2025–26.", "调整需求和供给约束，比较农户、加工企业和买方的收益变化。成本和弹性假设均可修改。": "Vary demand and supply limits to see how farmers, processors and buyers fare. Costs and elasticities are editable assumptions.", "直接出口、单品加工、综合加工，哪种方式能让更多收益留在当地？": "Which keeps more value local — raw exports, single-product processing or integrated processing?", "加工带来的额外收益如何分配，才能让农户增收，也让企业愿意继续投资？": "How much of the extra income can farmers receive while keeping processing profitable?", "选择预设商品或输入自己的数据，比较联合产品的价格和收益变化。": "Choose a preset or enter your own data to compare prices and returns across joint products.", "查阅数据来源、模型公式和自检结果。": "Review data sources, equations and model checks."};
+function localized(s){if (typeof s==="string" && Object.hasOwn(conciseLabels,s.trim())) return language==="en" ? conciseLabels[s.trim()] : s.trim();return language==='en'?translateText(s):translateChinese(s)}
 const textState=new WeakMap(), inputState=new WeakMap(), attrState=new WeakMap();
 function canonicalInput(el){const x=inputState.get(el);return x&&el.value===x.shown?x.original:el.value}
 function notify(s){window.alert(localized(s))}
