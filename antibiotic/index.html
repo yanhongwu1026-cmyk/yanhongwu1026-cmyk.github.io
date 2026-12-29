@@ -393,7 +393,7 @@ body.home-mode .home-feature .feature-copy h3{overflow-wrap:anywhere}
 
 /* v1.30 decision-centered finance additions */
 .threshold-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start;margin:10px 0 14px}.threshold-primary{padding:14px 16px;background:#edf4f1;border:1px solid #c8dcd5;border-radius:9px;margin-bottom:15px}.threshold-primary .big{font-size:clamp(25px,3vw,40px);line-height:1.1;margin:8px 0}.threshold-line{margin:10px 0}.threshold-line>div:first-child{display:flex;justify-content:space-between;gap:8px;align-items:baseline;font-size:12px}.threshold-line b{font-variant-numeric:tabular-nums;text-align:right}.threshold-track{height:8px;background:#e4ebeb;border-radius:8px;overflow:hidden;margin-top:5px}.threshold-track i{height:100%;display:block;border-radius:8px}.threshold-mini{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}.threshold-mini .memo-card{min-width:0;overflow-wrap:anywhere}.threshold-mini .v{font-size:clamp(14px,1.5vw,21px)}.threshold-panel .controls.compact{grid-template-columns:repeat(2,minmax(0,1fr))}.matrix-pass{background:#dcece4}.matrix-fail{background:#f3e1dc}.invest-matrix{min-width:520px}.invest-matrix .risk-cell small{font-size:10px}.case-reasoning{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.case-reasoning>div{padding:0 13px;border-left:2px solid #c6d9d3}.case-reasoning h4{margin:0 0 6px}.case-reasoning p{font-size:13px;line-height:1.65}.finance-riskhead{scroll-margin-top:80px}.panel:has(.finance-riskhead){scroll-margin-top:80px}.threshold-panel button:disabled{opacity:.45;cursor:not-allowed}@media(max-width:850px){.threshold-layout,.case-reasoning{grid-template-columns:1fr}.case-reasoning>div{padding:6px 12px}.threshold-mini .v{font-size:17px}}@media(max-width:480px){.threshold-mini{grid-template-columns:1fr}.threshold-mini .memo-card{display:flex;justify-content:space-between;align-items:baseline;gap:10px}.threshold-mini .v{text-align:right}.threshold-line>div:first-child{flex-wrap:wrap}.threshold-panel .controls.compact{grid-template-columns:1fr 1fr}}
-</style><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet"><style id="terminal-skin">/* ===== Blockbuster Paradox · terminal skin v2 (visual layer only; model logic untouched) ===== */
+</style><style id="terminal-skin">/* ===== Blockbuster Paradox · terminal skin v2 (visual layer only; model logic untouched) ===== */
 :root{--k-ink:#08121a;--k-ink2:#0e1b26;--k-hair:#223445;--k-amber:#e3a13c;--k-amber2:#f2c06b;--k-teal:#5fb8a8;--k-rust:#d86a4b;--k-paper:#eceeea;--k-sheet:#fcfcfa;--k-tx:#13232d;--k-mu:#5a6c76;--k-rule:#d6dbd6;--tape:30px;
 --k-serif:"Instrument Serif","Noto Serif SC","Songti SC",Georgia,serif;--k-sans:"IBM Plex Sans","Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;--k-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace}
 html body{font-family:var(--k-sans)!important;background:var(--k-paper)!important;color:var(--k-tx);-webkit-font-smoothing:antialiased;font-feature-settings:"tnum" 1}
@@ -535,6 +535,456 @@ html body.home-mode .home-hero .hero-visual{display:flex!important;align-items:c
 .hm-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px}.hm-two p{max-width:60ch}.hm-lim{margin:0;padding-left:18px;display:grid;gap:8px;color:var(--k-mu)}
 .hm-foot{display:flex;gap:10px;flex-wrap:wrap;padding-top:6px;border-top:1px solid var(--k-rule)}.hm-foot .btn{margin-top:18px}
 @media(max-width:900px){.hm-cards,.hm-cases,.hm-two{grid-template-columns:1fr}html body.home-mode .home-hero .hero-visual{padding:0 16px 24px;height:auto!important;min-height:0!important}.hm-card p{min-height:0}}
+</style><style id="clinical-silver">
+/* LICENSE */
+@font-face{font-family:Lab;src:url('assets/plain.woff') format('woff');font-weight:400;font-display:swap}
+@font-face{font-family:Lab;src:url('assets/bold.woff') format('woff');font-weight:700;font-display:swap}
+@font-face{font-family:Readout;src:url('assets/mono.woff') format('woff');font-display:swap}
+:root,html body,html body.home-mode{
+ --k-ink:#172738;--k-ink2:#e7edf3;--k-hair:#c4ced9;--k-amber:#2f628f;--k-amber2:#173f68;--k-amber-d:#385a7d;
+ --k-teal:#13675e;--k-rust:#a03937;--k-paper:#ffffff;--k-sheet:#fff;--k-tx:#17212d;--k-mu:#475b6c;--k-rule:#c7d1da;
+ --k-sans:Lab,Arial,'PingFang SC','Microsoft YaHei',sans-serif;--k-mono:Readout,Consolas,'PingFang SC',monospace;--k-serif:var(--k-sans);
+ --bg:var(--k-paper);--ink:var(--k-tx);--muted:#4e6072;--line:var(--k-rule);--paper:var(--k-paper);--panel:white;--soft:#eef3f8;--blue:#225b90;--green:#146357;--rust:#a53739;
+ --metal:linear-gradient(113deg,#cad3dd,#f5f8fc 30%,#e3e8ee 65%,#c7d2df);--signal:#d1fa13;--navy:#172738;
+}
+::selection{background:#d8fa45;color:#162317}
+html body{font-size:14px;line-height:1.55}
+button,input,select,textarea{font-family:inherit}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #3c83cb;outline-offset:2px}
+html body .top{background:#fff!important;color:var(--ink)!important;border-bottom:1px solid #b6c3ce;padding-inline:22px}
+html body .brand strong{color:#131f2b;font-size:20px;line-height:1.16;font-weight:700;letter-spacing:-.045em}
+html body .brand small{font:400 10px/1.25 var(--k-mono);letter-spacing:.14em;color:#49627c;margin-top:3px}
+html body .mark{background:var(--signal);border:1px solid #b4d51b;border-radius:4px;color:#162411;font:700 27px/1 var(--k-sans)!important;box-shadow:inset 0 1px 0 #fff9,0 2px 0 #99b00a;letter-spacing:-.05em}
+html body #language,html body #mobile-menu{background:#f4f7fa;color:#182e40;border:1px solid #a7b6c7;border-radius:4px}
+html body #language:hover,html body #mobile-menu:hover{background:#e3edf6}
+html body .tape{background:linear-gradient(180deg,#f4f6fa,#e0e6ec);border-bottom:1px solid #b5c0cf;box-shadow:inset 0 1px #fff}
+html body .tape-item{color:#435469;border-color:#adbcc9;font-size:11.5px!important;letter-spacing:.015em}
+html body .tape-item b{color:#182532}html body .tape-item b.up{color:#006258}html body .tape-item b.dn{color:#98302b}html body .tape-item b.am{color:#144e83}
+html body #nav{background:#e4eaf0!important;color:#1d364b!important;border-right:1px solid #bfccd6;box-shadow:inset -1px 0 0 #fff8}
+html body #nav::before{background:linear-gradient(90deg,#e1e7ed,#f1f4f8 50%,#e3e8ef)!important}
+html body #nav .side-toggle{color:#172c41!important;background:linear-gradient(#fff,#e0e6ee)!important;border:1px solid #aab8c7!important;box-shadow:0 1px 2px #1c33441a,inset 0 1px #fff;border-radius:4px}
+html body #nav .side-toggle:hover{background:#fff!important}
+html body #nav .navbtn,html body #nav .index,html body #nav .nav-label,html body #nav .note{color:#334a60!important}
+html body #nav .navbtn{border-radius:3px;margin-block:5px}
+html body #nav .index{font-size:14px}
+html body #nav .navbtn:hover{background:#d5e0ed!important}
+html body #nav .navbtn.active{background:#1d2b39!important;border-color:#1d2b39!important;box-shadow:inset 3px 0 var(--signal)}
+html body #nav .navbtn.active .index{color:var(--signal)!important}
+html body #nav .navbtn.active .nav-label{color:#fff!important}
+html body #nav .note{font-size:10px;letter-spacing:.08em;border-color:#b2beca}
+html body .main,html body.home-mode .main{background:transparent;min-width:0;padding:22px clamp(20px,2.3vw,44px) 40px}
+html body.home-mode .main{max-width:1740px;margin-inline:auto;width:100%;container-type:inline-size}
+html body.home-mode #hero.home-hero{display:grid!important;grid-template-columns:49% minmax(0,1fr);grid-template-rows:auto auto;align-items:center;align-content:center;gap:0;position:relative;isolation:isolate;color:var(--ink);min-height:0!important;overflow:visible!important;background:none!important;box-shadow:none!important;border:none!important;margin:0 0 22px;border-radius:0!important}
+html body.home-mode #hero.home-hero::before{content:'';display:block!important;position:relative!important;grid-area:1 / 1 / 3 / 2;align-self:center;inset:auto!important;animation:none!important;opacity:1;transform:none;width:100%!important;height:auto!important;aspect-ratio:1;background:#d5fa07 url('assets/cabinet.webp') center / cover no-repeat!important;box-shadow:0 1px 2px #07172628,0 10px 24px -16px #2e3b41a6;z-index:0!important;border-radius:3px!important}
+html body.home-mode #hero .hero-copy{grid-area:1 / 2;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;min-width:0;width:100%;height:auto;margin:0;max-width:none!important;padding:1.05cqw 0 1.7cqw 3.3cqw!important;color:var(--ink)}
+html body #hero .kicker{display:flex;align-items:center;gap:10px;color:#3e5871!important;letter-spacing:.08em;font:400 clamp(11px,.91cqw,14px)/1.4 var(--k-mono)!important;padding:0;margin:0 0 1.25cqw}
+html body #hero .edition-dot{flex:none;background:#c7ee05!important;border:1px solid #96b802;height:10px;width:10px;border-radius:2px;box-shadow:none!important}
+html body #hero h1:lang(en){position:absolute!important;width:1px!important;height:1px!important;clip-path:inset(50%);overflow:hidden;margin:0!important;white-space:nowrap}
+html body #hero h1:lang(zh){margin:0 0 14px!important;color:#192633!important;font-size:clamp(35px,4.2cqw,66px)!important;line-height:1.17!important;font-weight:700!important;max-width:none;letter-spacing:-.035em!important}
+html body #hero .hero-lede{color:#162330!important;font-size:clamp(24px,2.57cqw,45px)!important;line-height:1.14!important;font-weight:700!important;letter-spacing:-.047em!important;max-width:100%!important;text-wrap:pretty;margin:0!important}
+html body #hero .hero-lede:lang(zh){font-size:clamp(21px,1.85cqw,30px)!important;letter-spacing:0!important;line-height:1.4!important}
+html body #hero .hero-question{border:0;color:#425467!important;margin:1.12cqw 0 0!important;padding:0!important;font-size:clamp(15px,1.29cqw,21px)!important;font-weight:400;line-height:1.5!important;letter-spacing:-.01em;text-wrap:pretty;max-width:48ch}
+html body.home-mode #hero .hero-actions{display:flex!important;flex-wrap:wrap;width:100%;margin:1.7cqw 0 0;gap:11px!important}
+html body.home-mode #hero .hero-actions button{display:inline-flex;align-items:center;justify-content:space-between;gap:1.3cqw;min-width:0!important;min-height:44px;width:auto!important;height:auto!important;padding:12px 16px!important;font-size:clamp(13px,1.06cqw,17px);border-radius:4px!important;line-height:1.35;font-weight:700;letter-spacing:-.025em}
+html body.home-mode #hero .hero-actions .primary{background:#192937!important;color:white!important;border-color:#192937!important}
+html body.home-mode #hero .hero-actions .primary span{color:#d7ff28}
+html body.home-mode #hero .hero-actions button span{font:400 18px/1 'DejaVu Sans',Arial,sans-serif}
+html body.home-mode #hero .hero-actions .secondary{background:#ffffff70!important;color:#152637!important;border:1px solid #98aabc!important}
+html body.home-mode #hero .hero-actions .primary:hover{background:#244e71!important}
+html body.home-mode #hero .hero-actions .secondary:hover{background:white!important;color:#244e71!important;border-color:#244e71!important}
+html body.home-mode #hero.home-hero .hero-visual{grid-area:2 / 2;position:relative;align-self:center;display:block!important;inset:auto;overflow:visible!important;min-width:0;min-height:0!important;height:auto!important;width:auto!important;margin:0 0 0 3.3cqw!important;padding:0!important;background:none!important}
+#hero .dial{margin:0;max-width:none;border-radius:6px;border:1px solid #b6c6d4;box-shadow:inset 0 1px #fff,0 2px 4px #25436308;background:linear-gradient(120deg,#fff 15%,#f4f8fc);color:var(--ink);padding:1.52cqw 1.7cqw 1.4cqw;display:grid;grid-template-columns:1.05fr 1fr;column-gap:1.6cqw;grid-template-areas:'hd hd' 'graph totals' 'range totals' 'state state'}
+.dial-head{grid-area:hd;gap:5px;margin:0 0 1.12cqw}
+.dial-head b{font:700 clamp(17px,1.56cqw,26px)/1.22 var(--k-sans)!important;letter-spacing:-.035em;color:#162d40}
+.dial-head span,.dial-range,.dial-read small{color:#4d6277;font-size:clamp(12px,.94cqw,15px);line-height:1.4}
+.dial-svg{grid-area:graph;align-self:center;overflow:visible;background:repeating-linear-gradient(0deg,#c4d4e158 0 1px,transparent 1px 20%),repeating-linear-gradient(90deg,#c4d4e158 0 1px,transparent 1px 20%),#f5f8fc}
+.dial-svg text{font:400 19px var(--k-mono);fill:#425970}
+.dial-svg rect{fill:#94c4e8;fill-opacity:.28}
+.dial-svg line[stroke-dasharray]{stroke:#2c6895;stroke-width:2}
+.dial-svg line[stroke-dasharray]+text{fill:#16476c;font-size:19px}
+.dial-line{stroke:#255e99;stroke-width:5}
+#dial-dot{fill:#d5fc12;stroke:#122d4c;stroke-width:3;r:10px}
+.dial-range{grid-area:range;align-self:end;display:block;cursor:pointer;margin-top:10px}
+.dial-range input{accent-color:#295f91;display:block;margin:6px 0 0;height:20px;cursor:pointer}
+.dial-read{grid-area:totals;display:flex;align-items:flex-start;justify-content:space-between;flex-direction:column;margin:0;gap:8px;border-left:1px solid #ccdae6;padding-left:1.65cqw}
+.dial-read b{display:block;font:700 clamp(19px,1.75cqw,30px)/1.22 var(--k-sans)!important;letter-spacing:-.04em;color:#162738;font-variant-numeric:tabular-nums}
+#dial-npv{color:#205b8e}
+.dial:has(.dn) #dial-npv{color:#9c352f}
+#hero .dial-read .btn{color:#154e7e;margin:0;padding:8px 14px;background:#e3effa;border:1px solid #afc5dd;font-weight:700;border-radius:4px;font-size:clamp(13px,1cqw,16px)}
+#hero .dial-read .btn:hover{color:white;background:#204d7a}
+.dial-state{grid-area:state;font-size:clamp(12px,1cqw,16px);margin:1.25cqw 0 0;border-radius:0 3px 3px 0}
+.dial-state.up{background:#e6f3f0;color:#175650}
+/* Case selector and live readouts */
+html body #casebar.strip{
+ display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:13px 15px!important;background:linear-gradient(118deg,#e2e9f0,#f9fbfd 41%,#e7edf4)!important;border:1px solid #b4c1cf!important;border-radius:5px!important;color:#182734;box-shadow:inset 0 1px 0 #fff!important
+}
+html body #casebar.strip select,html body #casebar.strip button{
+ color:#1c354c!important;background:#fff!important;border:1px solid #9fb0c3!important;border-radius:3px!important;max-width:100%;padding:8px 10px;font-size:13px
+}
+html body #casebar.strip select{font-weight:700}
+html body #casebar.strip button:hover{background:#e0edf9!important;border-color:#6486a9!important}
+html body #casebar.strip .status{color:#45596b;font-size:12px}
+html body #casebar.strip .livebar{color:#49617a;font:400 11px/1.5 var(--k-mono);border-color:#aec1d3;flex-wrap:wrap}
+html body #casebar.strip .livebar b{color:#142e46;font-size:13px}
+html body #casebar.strip .livebar .pass{color:#146353}
+html body #casebar.strip .livebar .fail{color:#962920}
+html body .footer{font-size:12px;color:#46596a}
+html body .btn{color:#253e57;border-color:#afbecc;border-radius:4px;font-size:13px}
+html body .btn:hover{color:#153558;background:#e4effa;border-color:#5686b1}
+html body .btn.primary,html body .btn.active{background:#1e344b;border-color:#1e344b;color:white}
+html body .btn.primary:hover,html body .btn.active:hover{background:#295985;color:#fff}
+html body .field input:focus,html body #casebar.strip select:focus{box-shadow:0 0 0 3px #517ca935;border-color:#5786b8!important}
+html body input[type=range]{accent-color:#295f91}
+html body .field label{color:#40576a;font-size:12px}
+html body .field input,html body .field select{border:1px solid #afc0ce;border-radius:3px;color:#122839;font-size:14px;background:#fff}
+html body .field input[type=number]{font-variant-numeric:tabular-nums}
+html body .caption,html body .panel p,html body table{font-size:13px;line-height:1.58}
+html body th{color:#344d63;border-bottom-color:#9db2c5;background:#f1f5f9}
+html body td{border-bottom-color:#d6dfe8}
+html body tbody tr:hover{background:#edf5fc}
+html body a:not(.btn){color:#245689}
+html body .hgroup h2, html body .hm-h h2{font:700 clamp(28px,2.7vw,44px)/1.12 var(--k-sans)!important;letter-spacing:-.048em}
+html body .hgroup h2:lang(zh),html body .hm-h h2:lang(zh){letter-spacing:.01em}
+html body .hgroup{margin:30px 0 16px;padding-bottom:20px;align-items:center}
+html body .hgroup h2:before{content:'';display:inline-block;vertical-align:middle;background:linear-gradient(135deg,#e6fa8b,#c0f100);width:.64em;height:.64em;border-radius:3px;box-shadow:inset -1px -1px 2px #809e05,0 0 0 1px #b0c942;margin:0 .45em .12em .04em}
+html body .subnav{gap:6px}
+html body .subnav button{font-size:14px;color:#405872}
+html body .subnav button.active{background:#e0eaf5;color:#163c60;box-shadow:inset 0 -3px #2b659c}
+html body .subnav .subnumber{color:#436587;font-family:var(--k-mono)}
+html body .controlrail .railhead{color:#ecf7ff!important;background:#24384b!important;letter-spacing:.065em}
+html body .controlrail{background:#f6f9fc;border-color:#becbd9}
+html body .panel,html body .memo-card,html body details.evidence,html body .hm-card,html body .hm-case,html body .hm-sens{background:#fff;border:1px solid #c4d0dc;border-radius:5px;box-shadow:0 2px 3px #1a364706}
+html body .panel h3,html body .panel h4{font:700 16px/1.35 var(--k-sans)!important;letter-spacing:-.025em}
+html body .big,html body .finance-tool b,html body .memo-card .v{font:700 clamp(19px,1.54vw,30px)/1.18 var(--k-sans)!important;letter-spacing:-.04em}
+html body .decision-line{background:#dfeaf6;color:#1e405a;border-color:#326799;font-size:14px}
+html body .panel::before{background:#326799}
+html body .hm{padding-top:26px;gap:48px}
+html body .hm-h p,html body .hm-card p,html body .hm-two p,html body .hm-lim{font-size:15px;line-height:1.65;max-width:75ch}
+html body .hm-cards{gap:18px}
+html body .hm-card{padding:clamp(18px,2vw,32px);gap:13px;transition:background .25s,border-color .25s,transform .25s}
+html body .hm-card:hover{border-color:#7c9bb8;background:#f9fcff;transform:translateY(-3px)}
+html body .hm-card h3,html body .hm-drug{font:700 clamp(23px,2vw,32px)/1.16 var(--k-sans)!important;letter-spacing:-.037em}
+html body .hm-card p{min-height:0;flex-grow:1}
+html body .hm-card .kn{font:700 clamp(23px,2.35vw,42px)/1.15 var(--k-sans);letter-spacing:-.05em;border-top:1px solid #d5dfe8;padding-top:18px;width:100%;color:#1b405e}
+html body .hm-n{display:grid;place-items:center;width:29px;height:29px;background:#20374e;color:#d6ff38;border-radius:4px;font-size:15px}
+html body .hm-card i{color:#2c5b83;font-family:'DejaVu Sans',sans-serif}
+html body .hm-case h3{font-size:14px;color:#52687d}
+html body .hm-case small,html body .hm-card small{font-size:13px;color:#496278}
+html body .hm-sens{max-width:760px}
+html body .hm-sens td.hl{background:#d6ecff;color:#154374}
+html body .hm-case,html body .hm-card,html body .hm-sec,html body .hm-sens{min-width:0}
+html body .hm-sens{overflow-x:auto}
+html body .hm-foot{gap:16px}
+html body .hm-foot button{padding:12px 16px;color:#204b77}
+html body .stock{background:linear-gradient(150deg,#182c42,#0b1d2f)!important;border-radius:5px;color:#edf6ff}
+html body .stock .caption{color:#d7e4f3}
+html body .stock .btn:not(.primary){color:#102f4f}
+html body .stock .line-chart-frame{border-color:#44627e}
+html body .stock .kpi{background:#233f59;border-color:#395873}
+html body .stock .kpi .l{color:#c9daed}
+html body .stock .kpi .v{color:white}
+/* Responsive cover */
+@container(max-width:1100px){
+ html body.home-mode #hero .hero-actions button{padding:11px 12px!important;font-size:13px}
+ html body #hero .hero-lede{font-size:clamp(24px,2.7cqw,31px)!important}
+ html body.home-mode #hero .hero-copy{padding:0 0 1.7cqw 2.5cqw!important}
+ html body.home-mode #hero.home-hero .hero-visual{margin-left:2.5cqw!important}
+ .dial-svg text,.dial-svg line[stroke-dasharray]+text{font-size:22px}
+}
+@container(max-width:990px){
+ html body.home-mode #hero.home-hero{grid-template-columns:45% minmax(0,1fr);row-gap:22px}
+ html body.home-mode #hero.home-hero::before{grid-area:1 / 1}
+ html body.home-mode #hero .hero-copy{padding:0 0 0 3.2cqw!important}
+ html body.home-mode #hero .hero-actions{gap:8px!important}
+ html body.home-mode #hero .hero-actions button{padding:10px 11px!important;gap:9px;font-size:12.5px}
+ html body.home-mode #hero.home-hero .hero-visual{grid-area:2 / 1 / 3 / 3;margin:0!important}
+ #hero .dial{grid-template-areas:'graph hd' 'graph range' 'graph totals' 'graph state';grid-template-columns:.9fr 1.1fr;padding:20px;gap:12px 22px}
+ .dial-read{flex-direction:row;align-items:center;flex-wrap:wrap;border:0;padding:0;gap:8px}
+ .dial-head,.dial-state,.dial-range{margin:0}
+ .dial-svg text,.dial-svg line[stroke-dasharray]+text{font-size:18px}
+ html body #casebar.strip .livebar{margin-inline:0;justify-content:start}
+ .hm-cards{grid-template-columns:1fr}
+}
+@container(max-width:755px){
+ html body.home-mode #hero.home-hero{grid-template-columns:1fr;gap:24px}
+ html body.home-mode #hero.home-hero::before{grid-area:1 / 1;width:min(100%,520px)!important;justify-self:center}
+ html body.home-mode #hero .hero-copy{grid-area:2 / 1;padding:0!important}
+ html body #hero .kicker{font-size:11px!important;letter-spacing:.04em;margin-bottom:13px}
+ html body #hero .hero-lede{font-size:clamp(24px,5.2cqw,32px)!important}
+ html body #hero .hero-question{margin-top:12px!important;max-width:60ch;font-size:16px!important}
+ html body.home-mode #hero .hero-actions{margin-top:18px}
+ html body.home-mode #hero.home-hero .hero-visual{grid-area:3 / 1}
+ #hero .dial{grid-template-columns:1fr;grid-template-areas:'hd' 'graph' 'range' 'totals' 'state';padding:18px;gap:14px}
+ .dial-range input{height:26px}
+ .dial-head b{font-size:20px!important}
+ .dial-svg{max-width:490px;justify-self:center}
+ .dial-state{font-size:13px}
+ .dial-read{gap:14px}
+ html body .hm-cases,html body .hm-two{grid-template-columns:1fr}
+}
+@container(max-width:470px){
+ html body.home-mode #hero .hero-actions{display:grid!important;grid-template-columns:1.2fr 1fr;gap:8px!important}
+ html body.home-mode #hero .hero-actions button{width:100%!important;white-space:normal;gap:5px;min-height:52px}
+ #hero .dial-read .btn{width:100%;min-height:40px}
+ .dial-svg text,.dial-svg line[stroke-dasharray]+text{font-size:21px}
+ .dial-read b{font-size:clamp(16px,4.8cqw,20px)!important}
+}
+@media(max-width:760px){
+ html body .top{padding-inline:12px}
+ html body .brand strong{font-size:clamp(14px,4vw,19px);letter-spacing:-.04em}
+ html body .brand small{font-size:9px;letter-spacing:.07em}
+ html body #language{font-size:12px;padding:7px 9px}
+ html body .main,html body.home-mode .main{padding:14px}
+ html body #casebar.strip{padding:12px!important}
+ html body #casebar.strip .livebar{display:flex;flex-wrap:wrap;gap:5px 12px;align-items:baseline}
+ html body .hm{gap:30px}
+ html body .hgroup{margin:22px 0 13px;padding-bottom:13px}
+ html body .subnav button{font-size:13px}
+ html body .hm .hm-sens table{min-width:330px}
+ html body .hm .hm-case table{min-width:0;width:100%}
+ html body .hm .hm-case td{white-space:normal}
+}
+@media print{
+ html body.home-mode #hero.home-hero:before{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ html body #hero .hero-actions,.tape{display:none!important}
+}
+html body.home-mode .main:before{display:none}
+@container(max-width:990px){
+ html body.home-mode #hero.home-hero{row-gap:22px!important}
+}
+@container(max-width:755px){
+ html body.home-mode #hero.home-hero{row-gap:24px!important}
+ html body.home-mode #hero .hero-actions{align-items:stretch}
+ html body.home-mode #hero .hero-actions button{height:auto!important}
+}
+@media(max-width:1100px){
+ html body.nav-collapsed #nav{box-shadow:none!important}
+}
+@media(min-width:1101px) and (max-width:1350px){
+ html body #casebar.strip .livebar{margin:0;flex-basis:100%;width:100%;border-top:1px solid var(--k-hair);padding-top:9px;justify-content:flex-start}
+}
+
+</style><style media="screen" id="navy-terminal">
+/* Colour system for the dark screen edition. Print uses the original light layout. */
+:root,html body,html body.home-mode{
+ color-scheme:dark;
+ --screen:#0d2420;--deep:#061612;--rail:#081a17;--surface:#16332d;--field:#091e1a;
+ --edge:#33564c;--fine:#294b42;--text:#f5f6f0;--mid:#c6d9d1;--dim:#a2bfb5;
+ --quote:#88e4d0;--lime:#d4fa24;--gain:#79ebae;--loss:#ff927e;
+ --k-ink:var(--deep);--k-ink2:var(--rail);--k-paper:var(--screen);--k-sheet:var(--surface);
+ --k-tx:var(--text);--k-rule:var(--edge);--k-mu:var(--mid);--k-hair:var(--edge);
+ --k-amber:var(--quote);--k-amber2:var(--lime);--k-amber-d:var(--quote);--k-teal:var(--gain);--k-rust:var(--loss);
+ --ink:var(--text);--muted:var(--mid);--line:var(--edge);--panel:var(--surface);--paper:var(--screen);
+ --nav:var(--rail);--bg:var(--screen);--soft:#1c3e35;--green:var(--gain);--rust:var(--loss);--blue:var(--quote);
+ background:var(--screen)!important;color:var(--text);scrollbar-color:#486e61 var(--rail)
+}
+*{scrollbar-color:#486e61 var(--rail)}
+::selection{background:#bcef30;color:#091e1a}
+html body .top{background:var(--rail)!important;border-color:var(--fine);color:var(--text)!important}
+html body .brand strong{color:var(--text)}
+html body .brand small,html body .footer{color:var(--dim)}
+html body .mark{box-shadow:none;border:0;background:var(--lime)}
+html body #language,html body #mobile-menu,html body #nav .side-toggle{
+ background:var(--surface)!important;box-shadow:none!important;color:var(--text)!important;border:1px solid #43675b!important}
+html body #language:hover,html body #mobile-menu:hover,html body #nav .side-toggle:hover{background:#295247!important}
+html body .tape{background:#051410;border-color:#2d5045;box-shadow:none}
+html body .tape-item{color:#aec9be;border-color:#36584f}
+html body .tape-item b{color:var(--text)}
+html body .tape-item b.am{color:var(--quote)}
+html body .tape-item b.up{color:var(--gain)}
+html body .tape-item b.dn{color:var(--loss)}
+html body #nav,html body #nav::before{background:var(--rail)!important;border-color:var(--fine);box-shadow:none}
+html body #nav .navbtn,html body #nav .index,html body #nav .nav-label,html body #nav .note{color:var(--mid)!important;border-color:var(--fine)}
+html body #nav .navbtn{border-color:transparent}
+html body #nav .navbtn:hover{background:#1a3c34!important}
+html body #nav .navbtn.active{background:#223f32!important;border-color:transparent!important;box-shadow:inset 3px 0 var(--lime)}
+html body #nav .navbtn.active .index{color:var(--lime)!important}
+html body #nav .navbtn.active .nav-label{color:#f5f6f0!important}
+html body.home-mode #hero.home-hero::before{box-shadow:0 2px 4px #01120d66,0 15px 35px -12px #0004}
+html body #hero .kicker{color:var(--dim)!important}
+html body #hero .hero-lede,html body #hero h1:lang(zh){color:var(--text)!important}
+html body #hero .hero-question{color:var(--mid)!important}
+html body.home-mode #hero .hero-actions .primary,html body.home-mode #hero .hero-actions .primary span{color:#152312!important;background:var(--lime)!important;border-color:var(--lime)!important}
+html body.home-mode #hero .hero-actions .primary span{background:transparent!important}
+html body.home-mode #hero .hero-actions .primary:hover{background:#e1ff60!important}
+html body.home-mode #hero .hero-actions .secondary{color:var(--text)!important;border-color:#5a8174!important;background:transparent!important}
+html body.home-mode #hero .hero-actions .secondary:hover{color:var(--text)!important;background:#23493f!important;border-color:var(--dim)!important}
+#hero .dial{background:#102e28;border:1px solid #3a6255;border-radius:4px;box-shadow:inset 0 1px #81b69d2b,0 6px 20px #020d0921;color:var(--text)}
+#hero .dial-head b{color:var(--text)}
+#hero .dial-head span,#hero .dial-range,#hero .dial-read small{color:var(--dim)}
+#hero .dial-read small{font:400 clamp(11px,.9cqw,14px)/1.3 var(--k-mono);letter-spacing:.035em;text-transform:uppercase}
+#hero .dial-read{border-color:var(--edge);min-width:0}
+#hero .dial-read b{font:400 clamp(18px,1.7cqw,31px)/1.28 var(--k-mono)!important;color:var(--text);letter-spacing:-.055em;overflow-wrap:anywhere}
+#hero #dial-npv{color:var(--gain)}
+#hero .dial:has(.dn) #dial-npv{color:var(--loss)}
+#hero .dial-read .btn{background:#1a493d;border-color:#48836f;color:#b9f5dd}
+#hero .dial-read .btn:hover{background:#235f4e;color:#f5f6f0}
+#hero .dial-svg{background:repeating-linear-gradient(0deg,#2c5146a1 0 1px,transparent 1px 20%),repeating-linear-gradient(90deg,#2c5146a1 0 1px,transparent 1px 20%),#091e1a}
+#hero .dial-svg text{fill:#c6dad1}
+#hero .dial-svg rect{fill:#4fdbac;fill-opacity:.095}
+#hero .dial-svg line[stroke-dasharray]{stroke:var(--gain)}
+#hero .dial-svg line[stroke-dasharray]+text{fill:var(--gain)}
+#hero .dial-line{stroke:#9cebdc;stroke-width:4.5}
+#hero #dial-dot{stroke:#e4ff66;fill:var(--lime);r:8px;filter:drop-shadow(0 0 6px #cfff3290)}
+html body input[type=range]{accent-color:var(--quote)}
+#hero .dial-range input{accent-color:#a8e7d6}
+#hero .dial-state{font-family:var(--k-mono);border-radius:1px}
+.dial-state.up{color:var(--gain);border-color:var(--gain);background:#123d2f}
+.dial-state.dn{color:var(--loss);border-color:var(--loss);background:#3f2928}
+html body #casebar.strip{color:var(--text);background:var(--rail)!important;box-shadow:none!important;border:1px solid var(--edge)!important;border-radius:3px!important}
+html body #casebar.strip select,html body #casebar.strip button{background:#14332b!important;border-color:#43665a!important;color:var(--text)!important}
+html body #casebar.strip button:hover{background:#255246!important}
+html body #casebar.strip .status,html body #casebar.strip .livebar{color:var(--dim);border-color:var(--edge)}
+html body #casebar.strip .livebar b{color:#ecf6ed}
+html body #casebar.strip .livebar .pass{color:var(--gain)}
+html body #casebar.strip .livebar .fail{color:var(--loss)}
+html body .hm-card,html body .hm-case,html body .hm-sens,html body .panel,html body .memo-card,html body details.evidence{
+ background:var(--surface);border-color:var(--edge);box-shadow:none;border-radius:3px;color:var(--text)}
+html body .hm-card:hover{background:#1b4036;border-color:#76b79e}
+html body .hm-n{color:var(--lime);background:var(--field);border:1px solid #496f61}
+html body .hm-card i,html body .hm-case h3{color:var(--quote)}
+html body .hm-card .kn{font:400 clamp(22px,2.3vw,40px)/1.16 var(--k-mono);color:var(--text);letter-spacing:-.045em;border-color:var(--edge);overflow-wrap:anywhere}
+html body .hm-case small,html body .hm-card small,html body .hm-h p,html body .hm-card p,html body .hm-lim{color:var(--mid)}
+html body .hm-sens td.hl{background:#165444;color:#d6ffe8}
+html body .hm-foot button,html body .btn,html body .drawer .btn{color:#eff7f0;background:#20453b;border-color:#497462;box-shadow:none;border-radius:3px}
+html body .btn:hover,html body .hm-foot button:hover{color:#f5f6f0;background:#2a5a4d;border-color:#87e2c6}
+html body .btn.primary,html body .btn.active{color:#08201a;background:#9be7ca;border-color:#9be7ca}
+html body .btn.primary:hover,html body .btn.active:hover{color:#071b15;background:#baf6db}
+html body .btn:disabled{color:#b2c7bc;background:#233c32;border-color:#3e5b50}
+html body .hgroup,html body .subnav,.hm-foot,html body .footer{border-color:var(--edge)}
+html body .hgroup h2,html body .module-head h3,html body .panel h3,html body .panel h4{color:var(--text)}
+html body .hgroup h2:before{box-shadow:none;background:var(--lime)}
+html body .subnav button{color:var(--mid)}
+html body .subnav button.active,html body .subnav button:hover{color:#f5f6f0;background:#1a4036;box-shadow:inset 0 -2px var(--quote)}
+html body .subnav .subnumber{color:var(--quote)}
+html body .subnav button.active .subnumber{color:var(--lime)}
+html body .decision-line{background:#193f36;color:#e2f6eb;border-left-color:var(--quote)}
+html body .controlrail,html body .drawer{background:#0d2821;color:var(--text);border-color:#395f52}
+html body .controlrail .railhead{background:#071c16!important;color:var(--quote)!important}
+html body .field label,html body .caption,html body .subtle,html body .model-sub,html body .note,html body .figure-type,html body .figure-credit,html body .context-figure figcaption{color:var(--mid)}
+html body .field input,html body .field select,html body .drawer input,html body select{color:var(--text);background:var(--field);border-color:#446859;font-family:var(--k-mono)}
+html body option{background:#102d26;color:#f5f6f0}
+html body .field input:focus,html body .strip select:focus{border-color:#98efca;box-shadow:0 0 0 2px #8ceaca38}
+html body .panel:before{background:var(--quote)}
+html body a:not(.btn),html body .source a,html body .ext-num{color:var(--quote)}
+html body .source,html body .context-figure,html body .constraint,html body .stock-meta,html body .legend{border-color:var(--edge)}
+html body table{color:var(--text)}
+html body th{background:#0d2b24;color:#c6ded3;border-color:#466858}
+html body td{border-color:var(--edge)}
+html body td.num,html body .v,html body .currentmetrics b,html body .big{font-family:var(--k-mono)!important;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+html body tbody tr:hover{background:#1f493d}
+html body .formula,html body .stock,html body .line-chart-frame{background:#0b221c!important;color:var(--mid);border-color:var(--edge)}
+html body .stock .btn:not(.primary){color:#d9efe2}
+html body .stock .btn.active{color:#0d261f}
+html body .chart{background:transparent}
+html body .chart text,html body .line-chart-frame text,html body .frontier-svg text{fill:#c9ded3}
+html body .chart [stroke="#dce3e2"]{stroke:#355749}
+html body .chart [stroke="#9aadb1"]{stroke:#416758}
+html body .frontier-svg [fill="#f6f1ec"]{fill:#0c2a23}
+html body .frontier-svg [fill="#e0e5e8"],html body .frontier-svg [fill="#c7d0d6"]{fill:#203b33}
+html body .frontier-svg [fill="#c3dfd4"]{fill:#105f58}
+html body .frontier-svg [fill="#286b5e"]{fill:#a2ffde}
+html body .frontier-svg [fill="#142b35"]{fill:var(--lime);stroke:#0c241d}
+html body .chart [stroke="#173a4c"]{stroke:#f5f6f0}
+html body .seg button{color:#b4d3c6}
+html body .pass,html body .good{color:var(--gain)}
+html body .fail,html body .alert,html body .red{color:var(--loss)}
+html body .controlrail .pass{color:var(--gain)}
+html body .legend{color:var(--mid)}
+html body .controlrail .field input,html body td.num{font-size:13px}
+@container(max-width:470px){#hero .dial-read b{font-size:clamp(16px,4.65cqw,20px)!important}}
+#content .alert{background:#412c28;color:#ffaf9e;border-color:var(--loss)}
+#content .alert.good{background:#144231;color:#92f5ba;border-color:var(--gain)}
+#content .badge,.drawer .badge{color:#9be6cc;border-color:#518873}
+#content .badge.assumption,.drawer .badge.assumption{color:#ffd097;border-color:#a27e59}
+#content .badge.calc{color:#7eebc5;border-color:#408675}
+#content .finance-insight,#content .threshold-primary{background:#103c30;border-color:#32745c;border-radius:2px}
+#content .finance-insight{border-left-color:var(--gain)}
+#content .finance-insight span{color:#c3e7df}
+#content .finance-assumptions{background:var(--rail);border-color:var(--edge)}
+#content .home-eyebrow{color:var(--quote)}
+#content .matrix-pass{background:#104c37}
+#content .matrix-fail{background:#512e2e}
+#content .risk-cell{color:#f5f6f0}
+#content .risk-cell:hover,#content .risk-cell:focus-visible{outline-color:var(--quote)}
+#content .compact-table tr:nth-child(odd){background:#1b4036}
+#content .compact-table th{color:var(--mid)}
+#content .context-figure .figure-type,#content .context-figure .figure-credit{color:var(--dim)}
+#content .frontier-svg [fill="#bba896"]{fill:#aa6c53;fill-opacity:.13}
+#content .frontier-svg [fill="#a7a1b8"]{fill:#8e91bb;fill-opacity:.09}
+#content .frontier-svg [fill="#8199ae"]{fill-opacity:.09}
+#content .frontier-svg [fill="#c3dfd4"]{fill:#0b6557;fill-opacity:1}
+#content .frontier-svg [fill="#286b5e"]{fill:#cdffea}
+#content .frontier-svg [fill="#142b35"]{fill:var(--lime)}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#85939d"]{stroke:#bccfc6}
+#content :is(.line-chart-frame,.chart) circle[fill="#85939d"]{fill:#bccfc6}
+#content :is(i,span,b,div)[style*="background:#85939d"]{background-color:#bccfc6!important}
+#content [style*="color:#85939d"]{color:#bccfc6!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#ad6048"]{stroke:#ff927e}
+#content :is(.line-chart-frame,.chart) circle[fill="#ad6048"]{fill:#ff927e}
+#content :is(i,span,b,div)[style*="background:#ad6048"]{background-color:#ff927e!important}
+#content [style*="color:#ad6048"]{color:#ff927e!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#476d85"]{stroke:#87d9eb}
+#content :is(.line-chart-frame,.chart) circle[fill="#476d85"]{fill:#87d9eb}
+#content :is(i,span,b,div)[style*="background:#476d85"]{background-color:#87d9eb!important}
+#content [style*="color:#476d85"]{color:#87d9eb!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#397b70"]{stroke:#79ebae}
+#content :is(.line-chart-frame,.chart) circle[fill="#397b70"]{fill:#79ebae}
+#content :is(i,span,b,div)[style*="background:#397b70"]{background-color:#79ebae!important}
+#content [style*="color:#397b70"]{color:#79ebae!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#8ca0b2"]{stroke:#a1e1da}
+#content :is(.line-chart-frame,.chart) circle[fill="#8ca0b2"]{fill:#a1e1da}
+#content :is(i,span,b,div)[style*="background:#8ca0b2"]{background-color:#a1e1da!important}
+#content [style*="color:#8ca0b2"]{color:#a1e1da!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#b77555"]{stroke:#ff956c}
+#content :is(.line-chart-frame,.chart) circle[fill="#b77555"]{fill:#ff956c}
+#content :is(i,span,b,div)[style*="background:#b77555"]{background-color:#ff956c!important}
+#content [style*="color:#b77555"]{color:#ff956c!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#426b91"]{stroke:#82c6ff}
+#content :is(.line-chart-frame,.chart) circle[fill="#426b91"]{fill:#82c6ff}
+#content :is(i,span,b,div)[style*="background:#426b91"]{background-color:#82c6ff!important}
+#content [style*="color:#426b91"]{color:#82c6ff!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#535e68"]{stroke:#e4f0e7}
+#content :is(.line-chart-frame,.chart) circle[fill="#535e68"]{fill:#e4f0e7}
+#content :is(i,span,b,div)[style*="background:#535e68"]{background-color:#e4f0e7!important}
+#content [style*="color:#535e68"]{color:#e4f0e7!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#9c663f"]{stroke:#ffca78}
+#content :is(.line-chart-frame,.chart) circle[fill="#9c663f"]{fill:#ffca78}
+#content :is(i,span,b,div)[style*="background:#9c663f"]{background-color:#ffca78!important}
+#content [style*="color:#9c663f"]{color:#ffca78!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#758594"]{stroke:#f2b7d5}
+#content :is(.line-chart-frame,.chart) circle[fill="#758594"]{fill:#f2b7d5}
+#content :is(i,span,b,div)[style*="background:#758594"]{background-color:#f2b7d5!important}
+#content [style*="color:#758594"]{color:#f2b7d5!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#766794"]{stroke:#c6a7ff}
+#content :is(.line-chart-frame,.chart) circle[fill="#766794"]{fill:#c6a7ff}
+#content :is(i,span,b,div)[style*="background:#766794"]{background-color:#c6a7ff!important}
+#content [style*="color:#766794"]{color:#c6a7ff!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#8198ac"]{stroke:#a1e1da}
+#content :is(.line-chart-frame,.chart) circle[fill="#8198ac"]{fill:#a1e1da}
+#content :is(i,span,b,div)[style*="background:#8198ac"]{background-color:#a1e1da!important}
+#content [style*="color:#8198ac"]{color:#a1e1da!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#b37b58"]{stroke:#ffa779}
+#content :is(.line-chart-frame,.chart) circle[fill="#b37b58"]{fill:#ffa779}
+#content :is(i,span,b,div)[style*="background:#b37b58"]{background-color:#ffa779!important}
+#content [style*="color:#b37b58"]{color:#ffa779!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#65747d"]{stroke:#e4f0e7}
+#content :is(.line-chart-frame,.chart) circle[fill="#65747d"]{fill:#e4f0e7}
+#content :is(i,span,b,div)[style*="background:#65747d"]{background-color:#e4f0e7!important}
+#content [style*="color:#65747d"]{color:#e4f0e7!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#63958a"]{stroke:#71e9b2}
+#content :is(.line-chart-frame,.chart) circle[fill="#63958a"]{fill:#71e9b2}
+#content :is(i,span,b,div)[style*="background:#63958a"]{background-color:#71e9b2!important}
+#content [style*="color:#63958a"]{color:#71e9b2!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#a4b2bd"]{stroke:#9ebeb0}
+#content :is(.line-chart-frame,.chart) circle[fill="#a4b2bd"]{fill:#9ebeb0}
+#content :is(i,span,b,div)[style*="background:#a4b2bd"]{background-color:#9ebeb0!important}
+#content [style*="color:#a4b2bd"]{color:#9ebeb0!important}
+#content :is(.frontier-svg,.line-chart-frame,.chart) [stroke="#557e9a"]{stroke:#82c6ff}
+#content :is(.line-chart-frame,.chart) circle[fill="#557e9a"]{fill:#82c6ff}
+#content :is(i,span,b,div)[style*="background:#557e9a"]{background-color:#82c6ff!important}
+#content [style*="color:#557e9a"]{color:#82c6ff!important}
+
 </style></head><body><header class="top"><button class="mobile-menu" id="mobile-menu" type="button" aria-label="Open menu" aria-controls="nav" aria-expanded="false" onclick="toggleSide();renderNavState()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><div class="brand"><div class="mark">B</div><div><strong id="brand"></strong><small id="subbrand"></small></div></div><button class="lang" id="language" onclick="toggleLang()">中文 / EN</button></header><button class="nav-scrim" id="nav-scrim" type="button" aria-label="Close menu" tabindex="-1" onclick="toggleSide(false);renderNavState()"></button><div class="shell"><nav class="side" id="nav"></nav><main class="main"><div class="hero" id="hero"></div><div class="strip" id="casebar"></div><div id="content"></div><div class="footer" id="footer"></div></main></div><script>
 'use strict';
 const B=(en,cn)=>[en,cn];let lang=0,tab=0,caseId='a',desk=0,modelView=0,workView=0,evidenceView=0,stockMonth=0,stockStress=false,drawerOpen=false,sideOpen=false; const tr=x=>Array.isArray(x)?x[lang]:x;const f=(x,n=1)=>Number.isFinite(x)?x.toLocaleString(lang?'zh-CN':'en-US',{minimumFractionDigits:n,maximumFractionDigits:n}):'—';const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
@@ -707,7 +1157,7 @@ function frontierPage(o){lastFront=frontier();const F=lastFront,p=frontProbe?.ca
 let legend=`<div class="legend"><span><i style="background:#b77555"></i>${tr(B('Liquidity boundary','生存边界'))}</span><span><i style="background:#557e9a"></i>${tr(B('Value hurdle','经营价值边界'))}</span><span><i style="background:#65747d"></i>${tr(B('Budget boundary','预算边界'))}</span><span><i style="background:#63958a"></i>${tr(B('Feasible intersection','可行域'))}</span><span><i style="background:#9c663f"></i>${tr(B('Bridge floor','过桥下限'))}</span><span><i style="background:#766794"></i>${tr(B('Retained cash floor','留存现金下限'))}</span><span><i style="background:#758594"></i>${tr(B('Grant cap','资助上限'))}</span><span><i style="background:#8ca0b2"></i>${tr(B('Base value floor','基准价值线'))}</span><span>◆ ${tr(B('Selected','当前组合'))} · ● ${tr(B('Candidate','候选结构'))}</span></div>`;
 return title(4,B('',''))+`<div class="module-head frontier-head"><h3 class="tight-title">${tr(B('Financing frontier','融资前沿'))}</h3><div class="toolbar"><button class="btn" onclick="demoFront()">${tr(B('Policy scenario','政策情景'))}</button><button class="btn" onclick="resetCase()">${tr(B('Reset','恢复参数'))}</button><button class="btn primary" onclick="toggleDrawer(true)">${tr(B('Parameters','参数设置'))} ⚙</button></div></div><div class="decision-line">${best?tr(B('A feasible candidate exists within the searched payment range.','搜索范围内存在满足条件的候选融资结构。')):tr(B('No feasible candidate within the tested range and constraints.','当前搜索范围及约束下暂无可行候选结构。'))}  ${!best&&u?tr(B('Lowest sampled required public PV: ','采样所需最低公共现值：'))+money(u.pv):''}</div><div class="front-grid">${panel(B('Financing frontier · computed boundaries','融资前沿 · 约束边界'),frontierGraphic(F)+legend+cap(B('321 payment levels; click the chart to update both financing coordinates.','321个付款水平；点击图表更新融资坐标。')))}${panel(B('Selected coordinates & candidate','当前坐标与候选结构'),inputs(['grant','sub'],true)+`<div class="rule"></div><h4>${tr(B('Current structure · live diagnostics','当前组合 · 实时诊断'))}</h4><div class="currentmetrics"><div>${tr(B('Public PV','公共现值'))}<b>${money(p.pv)}</b></div><div>${tr(B('Minimum cash','最低现金'))}<b>${money(p.low)}</b></div><div>${tr(B('Supported NPV','含资助净现值'))}<b>${money(p.value)}</b></div><div>${tr(B('Constraint status','约束通过'))}<b class="${p.flags.some(Boolean)?'fail':'pass'}">${6-p.flags.filter(Boolean).length}/6</b></div></div><div class="rule"></div><h4>${tr(B('Optimal sampled candidate','采样最优候选方案'))}</h4>`+ (best?`${alert(B('Minimum public PV among sampled payment levels.','采样付款水平下公共现值最低的可行方案。'),true)}<table class="mini-table"><tbody>${[[B('Upfront grant','前端资助'),money(best.g,2)],[B('Annual payment','年度付款'),money(best.sub,2)],[B('Contract term','合同期限'),`${state.term} ${tr(B('years','年'))}`],[B('Worst-case public PV','较高公共现值'),money(best.pv)],[B('Minimum cash','最低现金'),money(best.low)],[B('Minimum supported NPV','最低含资助经营净现值'),money(best.value)],[B('Indicative loan','模拟贷款'),money(best.loan)]].map(r=>`<tr><th>${tr(r[0])}</th><td class="num">${r[1]}</td></tr>`).join('')}</tbody></table><div class="toolbar"><button class="btn primary" onclick="applyBest()">${tr(B('Apply candidate','应用候选结构'))}</button></div>`:`${alert(B('No feasible solution found.','当前未找到可行解。'))}${u?`<p>${tr(B('Lowest sampled public PV before enforcing budget:','暂不施加预算约束时，采样最低公共现值：'))}</p><div class="big">${money(u.pv)}</div><p>${tr(B('Additional budget required within the sampled range:','在当前采样范围内至少需增加的预算：'))}</p><div class="big red">${money(Math.max(0,u.pv-state.budget))}</div><div class="toolbar"><button class="btn" onclick="setProbe(${u.g},${u.sub})">${tr(B('Inspect this structure','检查该结构'))}</button><button class="btn" onclick="setVal('budget',Math.ceil(${u.pv}*1.2))">${tr(B('Test higher budget (+20% above sampled minimum)','试算更高预算（采样最低值上浮20%）'))}</button></div>`:para(B('The search range does not contain a grant/payment pair meeting both liquidity and value thresholds. Review costs, delay or expand the scenario inputs.','搜索范围内没有满足非预算约束的组合，请检查支出、专项资助上限、留存现金门槛或扩大情景输入。'))}`))}</div><div class="grid section-gap">${panel(B('Selected structure · constraint diagnostics','选中结构 · 约束诊断'),`${cap(B('Click the chart or edit the two coordinates below. Both update all desks immediately.','点击图中位置或修改下方坐标，均立即同步至全部工作台。'))}<div class="rule"></div>${constraintRows(p)}<div class="toolbar"><button class="btn" onclick="go(3)">${tr(B('Developer','企业工作台'))}</button><button class="btn" onclick="go(7)">${tr(B('Investor','投资工作台'))}</button><button class="btn" onclick="go(8)">${tr(B('Public capital','公共资本工作台'))}</button></div>${alert(p.flags.some(Boolean)?B('One or more constraints fail.','至少一项约束未通过。'):B('All six model constraints pass.','六项模型约束均通过。'),!p.flags.some(Boolean))}<div class="toolbar">${frontProbe?.caseId===caseId?`<button class="btn primary" onclick="applyProbe()">${tr(B('Use inspected structure','应用检查组合'))}</button><button class="btn" onclick="frontProbe=null;render()">${tr(B('Return to current inputs','返回当前输入'))}</button>`:''}</div>`)}${panel(B('What is binding?','约束为何生效？'),`<h4>${tr(namesConstraint[0])}</h4>${para(B('Minimum monthly cash ≥ operating reserve in both scenarios. Contract debt draws at commencement.','双情景最低月度现金≥经营储备；合同贷款于合同开始时提款。'))}<h4>${tr(namesConstraint[1])}</h4>${para(B('Upfront grant + discounted operating cash flows ≥ value floor in both scenarios.','双情景期初资助＋经营现金流现值≥价值门槛。'))}<h4>${tr(namesConstraint[2])}</h4>${para(B('Upfront grant + maximum contract payment PV ≤ public budget.','期初资助＋较高合同付款现值≤公共预算。'))}<h4>${tr(B('Bridge, retained cash and envelope','过桥、留存现金及专项额度'))}</h4>${para(B('Bridge: vertical minimum grant. Retained cash: horizontal payment floor. Grant envelope: vertical cap.','过桥：垂直资助下限；留存现金：水平付款下限；专项额度：垂直资助上限。'))}`)}</div><div class="drawer ${drawerOpen?'open':''}" id="assumption-drawer" role="region" aria-label="${tr(B('Model assumptions','模型参数'))}"><div class="module-head"><h3>${tr(B('Model assumptions','模型参数'))}</h3><button class="btn" onclick="toggleDrawer(false)">×</button></div>${inputs(['budget','grantCap','surplusFloor','valueFloor','cash','reserve','fixed','rd','sales','stress','stressCost','stressDelay','delay','term','debtPct','rate','dscr','discount'],true)}</div><details class="evidence" ${evidenceOpen?'open':''} ontoggle="if(evidenceOpen!==this.open){evidenceOpen=this.open;if(this.open)render()}"><summary>${tr(B('Computational evidence · 1,681 point feasibility scan','计算证据 · 1,681个组合遍历'))}</summary>${grid}<div class="legend">${reasonNames.map((n,i)=>`<span><i style="background:${colors[i]}"></i>${tr(n)}</span>`).join('')}</div>${cap(B('1,681-point audit grid. Candidate search: 321 payment levels and analytic grant thresholds.','1,681个核查点；候选解采用321个付款水平及解析资助门槛。'))}</details>`;}
 function memo(o){const c=cases[caseId],a=o[3].normal,b=o[3].stress;let ok=!inspect(state.grant,state.sub).flags.some(Boolean);const rows=[[B('Upfront grant','前端资助'),money(state.grant),B('Annual payment','年度付款'),money(state.sub)],[B('Contract term','合同期限'),`${state.term} ${tr(B('years','年'))}`,B('Start delay','起始延迟'),`${state.delay} ${tr(B('months','月'))}`],[B('Indicative loan','模拟贷款'),money(a.loan),B('Loan rate','利率'),`${f(state.rate)}%`],[B('Annual debt service','年化偿债'),money(a.service*12),B('Cash reserve floor','现金储备下限'),money(state.reserve)],[B('Protected annual R&D','受保护年度研发'),money(state.rd),B('Value hurdle','价值门槛'),money(state.valueFloor)],[B('Base minimum cash','基准最低现金'),money(a.lowest),B('Stress minimum cash','压力最低现金'),money(b.lowest)],[B('Base supported NPV','基准含资助净现值'),money(a.value),B('Stress supported NPV','压力含资助净现值'),money(b.value)],[B('Base public PV','基准公共现值'),money(a.publicPV),B('Stress public PV','压力公共现值'),money(b.publicPV)]];return `<div class="panel section-gap"><div class="dense-intro"><div><div class="kicker">${tr(B('INDICATIVE FINANCING TERMS','拟议融资条款'))}</div><h3 style="margin:6px 0 3px;font-size:26px">${tr(c.name)}</h3><div class="caption">${tr(c.drug)} · ${tr(c.period)}</div></div>${alert(ok?B('Financial screen passed','金融条件通过'):B('Restructure before execution','执行前需继续重构'),ok)}</div><div class="memo-grid">${compactMetric(B('Upfront grant','前端资助'),money(state.grant))}${compactMetric(B('Annual payment','年度付款'),money(state.sub))}${compactMetric(B('Worst-case public PV','较高公共现值'),money(Math.max(a.publicPV,b.publicPV)))}${compactMetric(B('Constraints passed','约束通过'),`${6-inspect(state.grant,state.sub).flags.filter(Boolean).length}/6`)}</div>${pairTable(rows)}<div class="grid three section-gap">${panel(B('Conditions precedent','先决条件'),`${para(B('Clinical and regulatory review; payer contract; assignment and termination clauses; supply, stewardship and access obligations; credit and collateral review.','临床与监管审查；支付合同；收益权转让与终止条款；供应、合理用药与可及性义务；授信与担保审查。'))}`)}${panel(B('Cash-flow priorities','现金流顺序'),`${para(B('Operations and supply → protected R&D and reserve covenant → scheduled debt service → retained cash.','经营与供应 → 受保护研发与储备约束 → 约定债务本息 → 剩余留存现金。'))}`)}${panel(B('Open diligence items','待核实事项'),`${para(B('Contract execution, clinical assessment, equity structure and exit valuation.','合同签署、临床评估、股权结构与退出估值。'))}`)}</div><div class="toolbar no-print"><button class="btn primary" onclick="window.print()">${tr(B('Print / save PDF','打印／另存 PDF'))}</button><button class="btn" onclick="exportData(false)">${tr(B('Export model CSV','导出模型计算数据'))}</button></div></div>`}
-function methods(){return title(6,B('Evidence register, model formulas and scope. Click through to original papers and disclosures.','证据登记、模型公式与边界；点击查阅论文和披露资料。'))+`<div class="panel section-gap"><h3>${tr(B('Additional financing constraints','新增融资约束'))}</h3>${para(B('Bridge floor: maximum reserve gap before contract receipts at zero upfront grant. Annual retained cash = stressed contract receipts − operating costs − protected R&D − annual debt service. Grant envelope: separate allocation limit.','过桥下限：零期初资助时合同收款前最大储备缺口。年度留存现金＝压力合同收入－经营成本－受保护研发－年化债务本息。专项资助上限单独设定。'))}</div><div class="grid section-gap">${panel(B('Academic contribution','学术承接'),`${para(B('Anthony So’s 2016 delinkage research connects innovation, stewardship and access. Tetiana Davydiuk’s direct-lending research informs the financing question.','Anthony So 参与的2016年脱钩研究联系创新、合理用药与可及性。Tetiana Davydiuk 的直接贷款研究启发融资渠道设计。'))}${link('S05')} ${link('S12')}${para(B('Outterson’s expected-NPV research informs valuation; this model extends the framework with liquidity and debt capacity.','Outterson 的预期净现值研究提供估值思路，本模型延伸至流动性与债务容量。'))}${link('S06')}`)}${panel(B('UK contract benchmark','英国合同参照'),`<div class="grid four">${[5,10,15,20].map(v=>`<div><div class="big" style="font-size:23px">£${v}m</div>${cap(B('Annual band','年度档位'))}</div>`).join('')}</div>${para(B('NHS England published annual value bands · GBP per product. These are English procurement benchmarks, not equivalent to the model’s hypothetical whole-company annual payments in USD/CNY. No currency conversion or geographic scaling is assumed.','英格兰 NHS 公布的单药年度价值付款档位 · 英镑。该参照不等同于模型中的美元／人民币公司级假设年度付款，未进行汇率换算或市场规模外推。'))}${link('S07')}`)}</div><div class="panel" style="margin-top:16px"><h3>${tr(B('Model specification','模型定义'))}</h3><h4>${tr(B('Fixed-debt sensitivity','固定债务敏感性'))}</h4>${para(B('For each haircut and overrun pair, retain the selected loan and amortization payment, recalculate stressed operating cash and reserve headroom, and compute DSCR from stressed CFADS divided by fixed annual debt service. The scenario grid has equal increments; no probability distribution is assumed.','对每组付款折减及成本超支，固定当前债务本金及偿债额，重新计算压力经营现金和储备余量；偿债覆盖率为压力可偿债现金除以固定年度本息。网格采用等距情景参数。'))}<div class="formula">Cₜ = Cₜ₋₁ + Rₜ + Drawₜ − Fₜ − RDₜ − DSₜ</div>${para(B('Monthly cash balances include an upfront grant at t=0. Before and after the contract, revenue equals the annual sales proxy / 12 × opening effectiveness index. During contract months, sales are replaced by the full annual payment / 12.','期初计入一次性资助。合同前后收入＝年度销售代理值÷12×期初有效性指数；合同有效月份以年度全脱钩付款÷12替代销售。'))}<div class="formula">Lmax = max(0, Sstress − Fstress − RDstress) / (12 × DSCRmin) × AF(i,12T)</div>${para(B('Debt draws in the first contract payment month and amortizes over the term. Monthly interest i = (1+annual rate)^(1/12)−1. Debt capacity uses stressed cash after protected R&D.','债务于首个合同付款月提款，在合同期内摊还。月利率i＝(1+年利率)^(1/12)−1；按压力情景扣除受保护研发后的现金测算容量。'))}<div class="formula">PVpublic = G + Σ paymentₜ/(1+d)ᵗ</div>${para(B('Public PV measures gross deterministic payments. Optimization uses the higher of base and stress PV. Pre-approval eNPV is computed separately.','公共现值为确定性总付款现值，优化取基准及压力情景较高值；获批前预期净现值独立计算。'))}<div class="formula">V = G + Σ (Rₜ − Fₜ − RDₜ)/(1+d)ᵗ</div>${para(B('Commercial operating NPV = grant + discounted operating cash flows. Common horizon: stressed contract expiry; sales resume after base contract expiry.','商业期经营净现值＝资助＋经营现金流现值。统一模拟至压力合同到期；基准合同到期后恢复销售。'))}<div class="formula">Eₜ = exp(−α Uₜ² − β t/12)</div>${para(B('Uncalibrated scenario coefficients. Sales use = 1/12 per month; delinkage reduces avoidable use. External erosion captures transmission and cross-resistance.','情景系数待临床校准。销售使用量为每月1/12，脱钩减少可避免用药；外部损耗概括传播与交叉耐药。'))}${para(B('Model scope: corporate cash-flow proxies, scenario coefficients and deterministic contract paths. Further calibration: product cash flows, taxes, working capital, legacy debt, clinical outcomes and contract terms.','模型范围：企业现金流代理、情景系数与确定性合同路径。后续校准：单品现金流、税费、营运资本、既有债务、临床结果及合同条款。'))}</div><div class="panel" style="margin-top:16px"><h3>${tr(B('Evidence register','证据登记表'))}</h3>${sources.map(s=>`<div class="source"><strong>${s[0]} · ${tr(s[1])}</strong>${cap(s[3])}<a href="${s[2]}" target="_blank" rel="noopener">${tr(B('Open source','查看原始资料'))} ↗</a></div>`).join('')}</div>`}
+function methods(){return title(6,B('Evidence register, model formulas and scope. Click through to original papers and disclosures.','证据登记、模型公式与边界；点击查阅论文和披露资料。'))+`<div class="panel section-gap"><h3>${tr(B('Additional financing constraints','新增融资约束'))}</h3>${para(B('Bridge floor: maximum reserve gap before contract receipts at zero upfront grant. Annual retained cash = stressed contract receipts − operating costs − protected R&D − annual debt service. Grant envelope: separate allocation limit.','过桥下限：零期初资助时合同收款前最大储备缺口。年度留存现金＝压力合同收入－经营成本－受保护研发－年化债务本息。专项资助上限单独设定。'))}</div><div class="grid section-gap">${panel(B('Academic contribution','学术承接'),`${para(B('Anthony So’s 2016 delinkage research connects innovation, stewardship and access. Tetiana Davydiuk’s direct-lending research informs the financing question.','Anthony So 参与的2016年脱钩研究联系创新、合理用药与可及性。Tetiana Davydiuk 的直接贷款研究启发融资渠道设计。'))}${link('S05')} ${link('S12')}${para(B('Outterson’s expected-NPV research informs valuation; this model extends the framework with liquidity and debt capacity.','Outterson 的预期净现值研究提供估值思路，本模型延伸至流动性与债务容量。'))}${link('S06')}`)}${panel(B('UK contract benchmark','英国合同参照'),`<div class="grid four">${[5,10,15,20].map(v=>`<div><div class="big" style="font-size:23px">£${v}m</div>${cap(B('Annual band','年度档位'))}</div>`).join('')}</div>${para(B('NHS England published annual value bands · GBP per product. These are English procurement benchmarks, not equivalent to the model’s hypothetical whole-company annual payments in USD/CNY. No currency conversion or geographic scaling is assumed.','英格兰 NHS 公布的单药年度价值付款档位 · 英镑。该参照不等同于模型中的美元／人民币公司级假设年度付款，未进行汇率换算或市场规模外推。'))}${link('S07')}`)}</div><div class="panel" style="margin-top:16px"><h3>${tr(B('Model specification','模型定义'))}</h3><h4>${tr(B('Fixed-debt sensitivity','固定债务敏感性'))}</h4>${para(B('For each haircut and overrun pair, retain the selected loan and amortization payment, recalculate stressed operating cash and reserve headroom, and compute DSCR from stressed CFADS divided by fixed annual debt service. The scenario grid has equal increments; no probability distribution is assumed.','对每组付款折减及成本超支，固定当前债务本金及偿债额，重新计算压力经营现金和储备余量；偿债覆盖率为压力可偿债现金除以固定年度本息。网格采用等距情景参数。'))}<div class="formula">Cₜ = Cₜ₋₁ + Rₜ + Drawₜ − Fₜ − RDₜ − DSₜ</div>${para(B('Monthly cash balances include an upfront grant at t=0. Before and after the contract, revenue equals the annual sales proxy / 12 × opening effectiveness index. During contract months, sales are replaced by the full annual payment / 12.','期初计入一次性资助。合同前后收入＝年度销售代理值÷12×期初有效性指数；合同有效月份以年度全脱钩付款÷12替代销售。'))}<div class="formula">Lmax = max(0, Sstress − Fstress − RDstress) / (12 × DSCRmin) × AF(i,12T)</div>${para(B('Debt draws in the first contract payment month and amortizes over the term. Monthly interest i = (1+annual rate)^(1/12)−1. Debt capacity uses stressed cash after protected R&D.','债务于首个合同付款月提款，在合同期内摊还。月利率i＝(1+年利率)^(1/12)−1；按压力情景扣除受保护研发后的现金测算容量。'))}<div class="formula">PVpublic = G + Σ paymentₜ/(1+d)ᵗ</div>${para(B('Public PV measures gross deterministic payments. Optimization uses the higher of base and stress PV. Pre-approval eNPV is computed separately.','公共现值为确定性总付款现值，优化取基准及压力情景较高值；获批前预期净现值独立计算。'))}<div class="formula">V = G + Σ (Rₜ − Fₜ − RDₜ)/(1+d)ᵗ</div>${para(B('Commercial operating NPV = grant + discounted operating cash flows. Common horizon: stressed contract expiry; sales resume after base contract expiry.','商业期经营净现值＝资助＋经营现金流现值。统一模拟至压力合同到期；基准合同到期后恢复销售。'))}<div class="formula">Eₜ = exp(−α Uₜ² − β t/12)</div>${para(B('Uncalibrated scenario coefficients. Sales use = 1/12 per month; delinkage reduces avoidable use. External erosion captures transmission and cross-resistance.','情景系数待临床校准。销售使用量为每月1/12，脱钩减少可避免用药；外部损耗概括传播与交叉耐药。'))}${para(B('Model scope: corporate cash-flow proxies, scenario coefficients and deterministic contract paths. Further calibration: product cash flows, taxes, working capital, legacy debt, clinical outcomes and contract terms.','模型范围：企业现金流代理、情景系数与确定性合同路径。后续校准：单品现金流、税费、营运资本、既有债务、临床结果及合同条款。'))}</div><section class="panel section-gap"><h3>${tr(B('Assumptions and limitations','研究假设与局限'))}</h3><ul class="hm-lim"><li>${tr(B('Two cases; no causal claim about why Achaogen failed.','仅两个案例；不对 Achaogen 失败原因作因果判断。'))}</li><li>${tr(B('Parameters such as approval probability, discount rate and resistance erosion are placeholders pending benchmark calibration.','获批概率、折现率、耐药损耗等参数为占位假设，有待基准数据校准。'))}</li><li>${tr(B('Measures developer and payer cash flows only, not patient or social value.','仅衡量开发方与付款方现金流，不含患者或社会价值。'))}</li><li>${tr(B('Not clinical or investment advice.','不构成临床或投资建议。'))}</li></ul></section><div class="panel" style="margin-top:16px"><h3>${tr(B('Evidence register','证据登记表'))}</h3>${sources.map(s=>`<div class="source"><strong>${s[0]} · ${tr(s[1])}</strong>${cap(s[3])}<a href="${s[2]}" target="_blank" rel="noopener">${tr(B('Open source','查看原始资料'))} ↗</a></div>`).join('')}</div>`}
 function subnav(items,index,fn){return `<div class="subnav">${items.map((a,i)=>`<button class="${i===index?'active':''}" onclick="${fn}(${i})"><span class="subnumber">${String(i+1).padStart(2,'0')}</span>${tr(a)}</button>`).join('')}</div>`}
 function modelHub(o){return moduleTitle(1,B('',''))+subnav([B('Financing frontier','融资前沿'),B('Cash flow & dynamics','现金流与动态模型'),B('Model exports','独立模型'),B('Valuation & risk','估值与风险')],modelView,'setModelView')+(modelView===0?stripTitle(frontierPage(o)):modelView===1?stripTitle(valuation(o)):modelView===3?valuationResearch(o):`<div class="panel"><h3>${tr(B('Independent financial model','独立金融模型'))}</h3><div class="grid three">${panel(B('Monthly financial model','逐月现金流'),`<button class="btn primary" onclick="exportData(false)">${tr(B('Download CSV','下载模型数据'))} ↓</button>`)}${panel(B('Historical statements','原始财务数据'),`<button class="btn" onclick="exportData(true)">${tr(B('Download CSV','下载原始数据'))} ↓</button>`)}${panel(B('Calculation engine','计算引擎'),`<button class="btn" onclick="downloadEngine()">${tr(B('Download JavaScript','下载计算引擎'))} ↓</button>`)}</div><div class="rule"></div>${tableScenarios(o)}</div>`)}
 function workbenchHub(o){return moduleTitle(2,B('',''))+subnav([B('Developer desk','企业融资'),B('Investment desk','投资决策'),B('Public capital desk','公共资本'),B('Financing terms','融资条款')],workView,'setWorkView')+(workView===3?memo(o):stripTitle(deskPage(o,workView)))}
@@ -726,7 +1176,7 @@ const result=inspect(state.grant,state.sub);
 console.log(JSON.stringify(result,null,2));
 `;const url=URL.createObjectURL(new Blob([payload],{type:'text/javascript'}));const a=document.createElement('a');a.href=url;a.download='Blockbuster_Model_'+caseId+'_v2.1.js';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 
-function render(){document.body.classList.toggle('home-mode',tab===0);stopStockPlayback();const bar=document.getElementById('casebar'),root=document.getElementById('content');if(bar.parentElement!==root.parentElement)root.before(bar);const c=cases[caseId];toggleSide(sideOpen);document.getElementById('brand').textContent=tr(B('The Blockbuster Paradox','畅销药悖论'));document.getElementById('subbrand').textContent=tr(B('ANTIBIOTIC FINANCE LAB','抗生素创新融资实验室'));document.getElementById('language').textContent=lang?'English':'中文';const navHTML=`<div class="side-top"><button type="button" class="side-toggle" onclick="toggleSide();renderNavState()" aria-label="${tr(B('Toggle sidebar','展开或收起侧边栏'))}">${sideToggleContent()}</button></div><div class="navcluster">${modules.map((s,i)=>`<button type="button" class="navbtn ${tab===i?'active':''}" onclick="goModule(${i})"><span class="index">${String(i+1).padStart(2,'0')}</span><span class="nav-label">${tr(s)}</span></button>`).join('')}</div><div class="note">${tr(B('INDEPENDENT RESEARCH','独立研究'))}</div>`;const navEl=document.getElementById('nav');if(navEl.dataset.html!==navHTML){navEl.innerHTML=navHTML;navEl.dataset.html=navHTML;}renderNavState();document.getElementById('hero').classList.add('home-hero');document.getElementById('hero').innerHTML=tab===0?homeHero():'';document.getElementById('casebar').innerHTML=`<select aria-label="${tr(B('Research case','研究案例'))}" onchange="changeCase(this.value)">${Object.entries(cases).map(([k,v])=>`<option value="${k}" ${k===caseId?'selected':''}>${tr(v.name)}</option>`).join('')}</select><div class="status">${tr(c.period)} · ${unit()}</div><button class="btn no-print" onclick="resetCase()">${tr(B('Reset assumptions','重置假设'))}</button>`;const o=outputs(),p=inspect(state.grant,state.sub);document.getElementById('hero').style.display=tab===0?'':'none';document.getElementById('casebar').insertAdjacentHTML('beforeend',`<div class="livebar"><span>${tr(B('GRANT','前端资助'))} <b>${money(state.grant,2)}</b></span><span>${tr(B('ANNUAL PAYMENT','年度付款'))} <b>${money(state.sub,2)}</b></span><span class="${p.flags.some(Boolean)?'fail':'pass'}">${6-p.flags.filter(Boolean).length}/6 ${tr(B('constraints passed','项约束通过'))}</span></div>`);const content=document.getElementById('content');content.innerHTML=[()=>overview(o),()=>modelHub(o),()=>workbenchHub(o),evidenceHub][tab]();if(tab===1&&modelView===1){const st=content.querySelector('#stock-host')?.parentElement;if(st){const first=content.querySelector('.grid');if(first&&first!==st)first.before(st);}}if(tab===2&&workView===1){const d=content.querySelector('.deskbody');const gs=d?.querySelectorAll(':scope > .grid');if(gs?.length>=3)gs[1].before(gs[2]);}content.querySelectorAll('p,.caption,.toolbar').forEach(e=>{if(!e.textContent.trim()&&!e.children.length)e.remove()});bindLineCharts(content);if(tab===1&&modelView===1)updateStockInstrument(o);if(tab===0){const marker=content.querySelector('.financing-snapshot');if(marker)marker.after(bar);upgradeHomeImages();}bindHomeMotion();document.getElementById('footer').innerHTML=tr(B('Independent research prototype · V2.1','独立研究原型 · V2.1'));}
+function render(){document.body.classList.toggle('home-mode',tab===0);stopStockPlayback();const bar=document.getElementById('casebar'),root=document.getElementById('content');if(bar.parentElement!==root.parentElement)root.before(bar);const c=cases[caseId];toggleSide(sideOpen);document.getElementById('brand').textContent=tr(B('The Blockbuster Paradox','畅销药悖论'));document.getElementById('subbrand').textContent=tr(B('ANTIBIOTIC FINANCE LAB','抗生素创新融资实验室'));document.getElementById('language').textContent=lang?'English':'中文';const navHTML=`<div class="side-top"><button type="button" class="side-toggle" onclick="toggleSide();renderNavState()" aria-label="${tr(B('Toggle sidebar','展开或收起侧边栏'))}">${sideToggleContent()}</button></div><div class="navcluster">${modules.map((s,i)=>`<button type="button" class="navbtn ${tab===i?'active':''}" onclick="goModule(${i})"><span class="index">${String(i+1).padStart(2,'0')}</span><span class="nav-label">${tr(s)}</span></button>`).join('')}</div><div class="note">${tr(B('INDEPENDENT RESEARCH','独立研究'))}</div>`;const navEl=document.getElementById('nav');if(navEl.dataset.html!==navHTML){navEl.innerHTML=navHTML;navEl.dataset.html=navHTML;}renderNavState();document.getElementById('hero').classList.add('home-hero');document.getElementById('hero').innerHTML=tab===0?homeHero():'';document.getElementById('casebar').innerHTML=`<select aria-label="${tr(B('Research case','研究案例'))}" onchange="changeCase(this.value)">${Object.entries(cases).map(([k,v])=>`<option value="${k}" ${k===caseId?'selected':''}>${tr(v.name)}</option>`).join('')}</select><div class="status">${tr(c.period)} · ${unit()}</div><button class="btn no-print" onclick="resetCase()">${tr(B('Reset assumptions','重置假设'))}</button>`;const o=outputs(),p=inspect(state.grant,state.sub);document.getElementById('hero').style.display=tab===0?'':'none';document.getElementById('casebar').insertAdjacentHTML('beforeend',`<div class="livebar"><span>${tr(B('GRANT','前端资助'))} <b>${money(state.grant,2)}</b></span><span>${tr(B('ANNUAL PAYMENT','年度付款'))} <b>${money(state.sub,2)}</b></span><span class="${p.flags.some(Boolean)?'fail':'pass'}">${6-p.flags.filter(Boolean).length}/6 ${tr(B('constraints passed','项约束通过'))}</span></div>`);const content=document.getElementById('content');content.innerHTML=[()=>overview(o),()=>modelHub(o),()=>workbenchHub(o),evidenceHub][tab]();if(tab===1&&modelView===1){const st=content.querySelector('#stock-host')?.parentElement;if(st){const first=content.querySelector('.grid');if(first&&first!==st)first.before(st);}}if(tab===2&&workView===1){const d=content.querySelector('.deskbody');const gs=d?.querySelectorAll(':scope > .grid');if(gs?.length>=3)gs[1].before(gs[2]);}content.querySelectorAll('p,.caption,.toolbar').forEach(e=>{if(!e.textContent.trim()&&!e.children.length)e.remove()});bindLineCharts(content);if(tab===1&&modelView===1)updateStockInstrument(o);if(tab===0){const marker=content.querySelector('.financing-snapshot');if(marker)marker.after(bar);upgradeHomeImages();}bindHomeMotion();document.getElementById('footer').innerHTML=tr(B('Independent research prototype','独立研究原型'));}
 render();
 </script><script id="home-v2">/* New homepage: answer-first layout. Reads the model; all numbers are live. */
 (function(){
@@ -749,7 +1199,6 @@ return `<div class="hm">
 <section id="hm-path" class="hm-sec"><div class="hm-h"><h2>${tr(B('The argument in three steps','三步看懂这项研究'))}</h2><p>${tr(B('Every figure is computed live from the model for the selected case. Scenario outputs, not forecasts.','所有数字均由所选案例的模型实时计算。为情景输出，不是预测。'))}</p></div><div class="hm-cards">${card('1',B('Problem','问题'),B('Sales can fund R&D, but inappropriate or excessive use can erode future effectiveness. The sales-only scenario illustrates the expected-value challenge.','销量可支撑研发，但过度或不合理使用可能损耗未来药效。仅销售情景展示预期价值面临的挑战。'),money(v.e0),B('Sales-only expected NPV','仅销售模式预期净现值'),'evidenceView=0;goModule(3)')}${card('2',B('Mechanism','机制'),B('Pay for availability, not volume: a delinked annual payment plus an upfront grant. The model solves the minimum payment that restores eNPV to zero.','按可及性而非销量付款：脱钩年度付款加前端资助。模型求解使预期净现值回到零的最低付款。'),pe.expectedMin===null?'—':money(pe.expectedMin),B('Break-even annual payment','盈亏平衡年度付款'),'modelView=3;goModule(1)')}${card('3',B('Result','结果'),B('Is the package financeable? Six tests: liquidity, value, public budget, bridge funding, retained cash, grant cap — each under payment and cost stress.','这套安排能否落地？六项检验：现金储备、价值、公共预算、过桥资金、留存现金、资助上限，均在付款与成本压力下检验。'),ok+' / 6',B('Financing constraints passed','融资约束通过数'),'modelView=0;goModule(1)')}</div></section>
 <section class="hm-sec"><div class="hm-h"><h2>${tr(B('Two companies, one question','两家企业，同一个问题'))}</h2><p>${tr(B('Reported statements only. Cash position alone does not establish why a company succeeded or failed.','仅列示披露财务数据。现金状况本身不能说明企业成败的原因。'))}</p></div><div class="hm-cases">${caseCard('a')}${caseCard('m')}</div></section>
 <section class="hm-sec"><div class="hm-h"><h2>${tr(B('How sensitive is the answer?','结论对假设有多敏感？'))}</h2><p>${tr(B('Break-even annual payment (case currency m) as discount rate and conditional contract-award probability change. Approval probability is held fixed; joint probability = approval × award conditional on approval. Assumptions are not calibrated.','盈亏平衡年度付款（案例币种百万）随折现率及获批后条件获约概率变化。固定获批概率；联合概率＝获批概率×获批后获约概率。参数尚未校准。'))}</p></div><div class="scroll"><table class="hm-sens"><thead><tr><th>${tr(B('Discount rate ↓ / award given approval →','折现率 ↓ / 获批后获约概率 →'))}</th>${qs.map(q=>`<th class="num">${q}%</th>`).join('')}</tr></thead><tbody>${rs.map(r=>`<tr><th>${r}%</th>${qs.map(q=>cell(r,q)).join('')}</tr>`).join('')}</tbody></table></div></section>
-<section class="hm-sec hm-two"><div><div class="hm-h"><h2>${tr(B('Why this is a corporate-finance question','为什么这是公司金融问题'))}</h2></div><p>${tr(B('Valuation (DCF, expected NPV), credit (debt sized on stressed cash flow and coverage ratios) and capital allocation (a frontier of grant versus payment under six constraints). The credit module asks how much borrowing a contracted payment stream can support, the question closest to direct lending and intermediation research.','估值（折现现金流、预期净现值）、信用（按压力现金流与覆盖倍数确定债务规模）与资本配置（六项约束下的资助—付款前沿）。信用模块要回答的是：一笔合同化的付款流能支撑多少借款，这与直接贷款和金融中介研究最为接近。'))} ${link('S12')}</p></div><div><div class="hm-h"><h2>${tr(B('What this does not claim','本研究不主张什么'))}</h2></div><ul class="hm-lim"><li>${tr(B('Two cases; no causal claim about why Achaogen failed.','仅两个案例；不对 Achaogen 失败原因作因果判断。'))}</li><li>${tr(B('Parameters such as approval probability, discount rate and resistance erosion are placeholders pending benchmark calibration.','获批概率、折现率、耐药损耗等参数为占位假设，有待基准数据校准。'))}</li><li>${tr(B('Measures developer and payer cash flows only, not patient or social value.','仅衡量开发方与付款方现金流，不含患者或社会价值。'))}</li><li>${tr(B('Not clinical or investment advice.','不构成临床或投资建议。'))}</li></ul></div></section>
 <div class="hm-foot"><button class="btn" onclick="evidenceView=1;goModule(3)">${tr(B('Methods, formulas & all sources','方法、公式与全部来源'))} ↗</button><button class="btn" onclick="workView=0;goModule(2)">${tr(B('Open the financing desks','进入融资工作台'))} ↗</button></div></div>`};
 state={...cases[caseId].defaults};render();
 })();
