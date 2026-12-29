@@ -122,13 +122,301 @@ html:not(.lang-en) .hero-sub{font-size:16px;letter-spacing:.03em}
 }
 
 </style>
+<style id="voyage-edition">
+/* Coconut Economics Lab · Voyage edition 3.5 */
+/* OFL */
+@font-face{font-family:Cormorant;src:url("assets/cormorant.woff") format("woff");font-weight:700;font-display:swap}
+:root{
+ --bg:#f7f2e5;--paper:#fffdf6;--ink:#142e25;--muted:#505948;--line:#d7c9ab;
+ --green:#155540;--gold:#ad6b1e;--red:#ae3218;--blue:#185477;--good:#146245;
+ --leaf:#0c251b;--rust:#a33517;--earth:#80531b;--wheat:#f4d89d;
+ --display:Cormorant,"Songti SC","Noto Serif CJK SC",Georgia,serif;
+ --voyage:url("assets/voyage.webp");--insets:url("assets/plates.webp");
+}
+body{background:var(--bg);font-size:14px;line-height:1.6}
+::selection{background:#f4cc83;color:#122a20}
+button:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid #b5791a;outline-offset:3px}
+.shell{grid-template-columns:clamp(234px,18vw,268px) minmax(0,1fr)}
+.main,.section,.grid>*,.toolbar,.top,.card,.sidefoot,.brand,.sidebar,.model-editor>*,.tablewrap,.world-grid,.viz-grid>*{min-width:0}
+.sidebar{position:sticky;isolation:isolate;display:flex;flex-direction:column;align-items:stretch;top:0;height:100vh;height:100dvh;padding:24px 18px 18px;background:#081b13;box-shadow:none;color:#fcf0d2;scrollbar-color:#977642 #0c2119;scrollbar-width:thin}
+.sidebar:before,.sidebar:after{position:absolute;left:0;right:0;content:"";z-index:-1;pointer-events:none;background:var(--voyage) 0 0 / 320% auto no-repeat}
+.sidebar:before{top:0;height:210px;opacity:.53;mask-image:linear-gradient(#000,transparent)}
+.sidebar:after{bottom:0;height:clamp(160px,29vh,290px);transform:rotate(180deg);mask-image:linear-gradient(#000,transparent);opacity:.92}
+.sidebar>*{flex-shrink:0}
+.brand{gap:11px;padding:2px 0 20px;margin:0 0 5px;border-color:#d8b16961}
+.brand svg{display:none}
+.brand:before{content:"";display:block;width:49px;aspect-ratio:1;flex:none;background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAgMTAwIiBzdHJva2U9IiNmNGQyOGEiIGZpbGw9Im5vbmUiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPgo8Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0NyIgc3Ryb2tlLXdpZHRoPSIxLjUiLz48Y2lyY2xlIGN4PSI1MCIgY3k9IjUwIiByPSI0MyIgc3Ryb2tlLXdpZHRoPSIuOSIgc3Ryb2tlLWRhc2hhcnJheT0iMS40IDIuNSIvPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMjYgNTAgNTUpIj4KPHBhdGggZD0iTTE4IDUwUTIwIDc4IDQ4IDgyUTc0IDgxIDgxIDUwIiBmaWxsPSIjN2Q0MTFkIiBzdHJva2Utd2lkdGg9IjIuNSIvPgo8cGF0aCBkPSJNMjQgNTJRMjggNzQgNDYgODFNMzEgNTVRMzUgNzYgNDYgODFNNDAgNjFRNDEgNzcgNDcgODFNNDggNjBWODFNNTggNjBRNTQgNzggNTEgODFNNjggNThRNjMgNzMgNTQgODBNNzUgNTdRNzMgNzAgNTYgODAiIHN0cm9rZS13aWR0aD0iMS4zIi8+CjxlbGxpcHNlIGN4PSI0OS41IiBjeT0iNTAiIHJ4PSIzMS41IiByeT0iMTUiIGZpbGw9IiNmZmYwY2YiIHN0cm9rZS13aWR0aD0iMiIvPgo8ZWxsaXBzZSBjeD0iNDkuNSIgY3k9IjUwIiByeD0iMjIiIHJ5PSIxMCIgZmlsbD0iIzEyMzQyOSIgc3Ryb2tlPSIjYTc2NzI4IiBzdHJva2Utd2lkdGg9IjEuNiIvPgo8cGF0aCBkPSJNMzIgNTJRNDggMzggNjcgNDlNMzggNTRRNDYgNTAgNTYgNTIiIHN0cm9rZS13aWR0aD0iMS44Ii8+PC9nPgo8cGF0aCBkPSJNNTMgMzRRNDIgMTMgMTkgMzdRMzcgMjkgNTMgMzRaTTUyIDMzUTQ4IDEzIDMzIDE0UTQyIDE5IDUyIDMzTTUyIDM0UTU1IDkgNzIgMThRNjIgMTcgNTIgMzRNNTEgMzRRNzEgMTkgODIgMzdRNjQgMjkgNTEgMzQiIGZpbGw9IiNlMWFmNTciIHN0cm9rZS13aWR0aD0iMS4zIi8+Cjwvc3ZnPgo=") center /contain no-repeat}
+.brand b,html:not(.lang-en) .brand b{font-family:var(--display);font-size:24px;font-weight:700;line-height:.99;letter-spacing:-.035em;color:#fce8bd}
+html:not(.lang-en) .brand b{font-size:20px;line-height:1.22;letter-spacing:.05em}
+.brand small{display:block;color:#d2c7aa;line-height:1.5;font-size:10.5px;letter-spacing:0;margin-top:6px}
+.navlabel{display:flex;align-items:center;gap:10px;color:#e7b666;font-size:10px;font-weight:650;letter-spacing:.15em;margin:22px 5px 8px}
+.navlabel:after{content:"";height:1px;flex:1;background:#d2ad644d}
+.nav{font-size:13px;line-height:1.5;min-height:40px;margin:1px 0;border:0;border-radius:0;color:#f6f0dd;padding:10px 8px;letter-spacing:.005em;word-spacing:.06em;position:relative}
+.nav:hover{background:#e2b96f1f;color:#ffda87}
+.nav.active{background:#efcc88;color:#0d2119;font-weight:700;box-shadow:inset 3px 0 0 #c64920}
+.sidefoot{padding:16px 4px 0;color:#efe5c9;border-color:#d8b16961;font-size:11.5px;text-shadow:0 1px 3px #000;line-height:1.55;margin-top:19px}
+.main{align-self:start;margin:0 auto;padding:0 clamp(20px,2.4vw,44px) 48px;container-type:inline-size}
+.top{flex-direction:row;align-items:center;gap:15px;margin:0;padding:15px 0 14px;border-bottom:1px solid #af9363}
+.top .eyebrow,.chapter-label,.map-key,.pill,.section-head .eyebrow,.hero .eyebrow{font-weight:700;letter-spacing:.135em;font-size:10.5px;line-height:1.5;text-transform:uppercase}
+.top .eyebrow{color:#384d39}
+.status,.language-switch{padding:6px 11px;font-size:12px;border-radius:0;line-height:1.35;background:transparent;box-shadow:none}
+.status{color:#465137;border:0;padding-inline:0}
+.status:before{content:"";height:6px;width:6px;transform:rotate(45deg);background:var(--rust);margin-right:3px}
+.language-switch{border:1px solid #827654;color:var(--ink)}
+.language-switch:hover,.btn.alt:hover{background:#eadbb7;color:var(--ink)}
+.top-actions{gap:17px}
+.section-head{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(155px,16cqw,234px);padding:21px 36% 21px 0;margin:0;border-bottom:1px solid var(--line);margin-bottom:18px}
+.section-head:after{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:min(34%,500px);aspect-ratio:805/326;pointer-events:none;background:var(--insets) var(--xy,0 0)/200% 300% no-repeat;mix-blend-mode:multiply}
+#market{--xy:0% 0%}#sim{--xy:100% 0%}#invest{--xy:0% 50%}#dividend{--xy:100% 50%}#custom{--xy:0% 100%}#sources{--xy:100% 100%}
+.section-head .eyebrow,.chapter-label,.pill{color:var(--rust)}
+.section-head h2,.lang-en .section-head h2{font:700 clamp(35px,4.25cqw,62px)/1.01 var(--display);letter-spacing:-.035em;margin:8px 0 10px;text-wrap:balance}
+.section-head .sub{color:#3e4a3e;font-size:14px;line-height:1.58;text-wrap:pretty}
+html:not(.lang-en) .section-head h2{font-size:clamp(28px,3.35cqw,46px);line-height:1.28;letter-spacing:.02em}
+#atlas .section-head{padding-right:46%;min-height:clamp(174px,17cqw,245px);margin:0;border-bottom:none}
+#atlas .section-head:after{width:46%;height:100%;aspect-ratio:auto;background:url("assets/harbour.webp") center right / cover no-repeat;mask-image:linear-gradient(90deg,transparent,#000 17%);mix-blend-mode:multiply}
+#atlas .section-head h2:lang(en){font-size:clamp(38px,5cqw,75px)}
+/* Research overview */
+.hero{isolation:isolate;position:relative;border:0;border-radius:0;margin:18px 0 0;background:#080e08;color:#fff2d2;overflow:hidden;min-height:42cqw;padding:3.6cqw 3.4cqw}
+.hero-art{display:none}
+.hero:before,.hero:after{content:"";inset:0;position:absolute;pointer-events:none;z-index:-2}
+.hero:before{background:var(--voyage) 22% 48%/cover no-repeat}
+.hero:after{z-index:-1;background:linear-gradient(90deg,#04100ad1 0%,#050d08b3 31%,#030c07a8 44%,transparent 56%)}
+.hero-copy{width:49%;max-width:740px}
+.hero .eyebrow{letter-spacing:.145em;color:#f5c570;font-size:clamp(9px,.88cqw,12px)}
+.hero h1{font:700 clamp(40px,4.98cqw,86px)/.9 var(--display);letter-spacing:-.045em;max-width:none;text-transform:uppercase;margin:1.45cqw 0 1.48cqw -.038em;text-wrap:balance}
+html:not(.lang-en) .hero h1{font:700 clamp(34px,4.45cqw,71px)/1.15 var(--display);letter-spacing:.025em}
+.hero-sub,html:not(.lang-en) .hero-sub{font:700 clamp(19px,1.83cqw,29px)/1.14 var(--display);letter-spacing:-.01em;color:#f4d494;max-width:21em;text-wrap:balance}
+html:not(.lang-en) .hero-sub{font-size:clamp(15px,1.45cqw,22px);line-height:1.45}
+.hero p{font-size:clamp(13px,1.19cqw,16px);color:#f7f1dc;line-height:1.65;max-width:35em;margin:13px 0 23px;text-wrap:pretty}
+.hero-buttons{gap:10px}
+.hero .btn{color:#13271c;background:#f6d391;border:1px solid #f6d391;font-size:13px;padding:10px 13px}
+.hero .btn.alt{color:#fff3da;background:#08170cb0;border-color:#ead9b89c}
+.hero .btn:hover,.hero .btn.alt:hover{background:#a63917;color:#fff9e8;border-color:#ce6f42}
+/* Field notes, comparison plates and controls */
+.card,.btn,.btn.alt,.product-item,.step,.prod-card,.callout,.tests,.track,.fill,.stack,.delta-track,.field input,.field select,.toolbar select,.toolbar input,.toolbar textarea,.tooltip,.source-ref{border-radius:1px;box-shadow:none}
+.card{border:1px solid var(--line);border-top:2px solid var(--green);padding:clamp(14px,1.8cqw,24px);background:var(--paper);overflow-wrap:anywhere}
+.card h3,.lang-en .card h3{font:700 clamp(21px,2.06cqw,30px)/1.11 var(--display);letter-spacing:-.018em;text-wrap:pretty;margin-bottom:14px}
+.card h3:lang(zh){font-size:clamp(17px,1.65cqw,23px);line-height:1.38}
+.note,.legend,.heat-legend,.map-key,.field label,.toolbar label,.product-meta{color:var(--muted)}
+.card .metric,.home-metrics .card .metric{font:700 clamp(31px,3.05cqw,48px)/1.05 var(--display);letter-spacing:-.035em;font-variant-numeric:lining-nums tabular-nums}
+.home-metrics .card,.home-metrics .card:nth-child(2n){border:0;border-left:1px solid #cbb995;background:none;padding:5px 1.7cqw 11px}
+.home-metrics .card:first-child{padding-left:0;border-left:0}
+.home-metrics .card:last-child{padding-right:0}
+.home-metrics .card h3,.lang-en .home-metrics .card h3{font:650 14px/1.35 Arial,"PingFang SC",sans-serif;letter-spacing:0;margin:7px 0}
+.home-metrics{gap:0;border-block:1px solid #b6a274;padding:18px 0}
+.chapter-label{margin-top:24px}.chapter-label:after{display:none}.pill{margin:0;color:var(--earth)}
+#home>.card{padding-inline:0;border:0;background:none}
+.step,.prod-card,.callout,.info-box,.tests{border-color:var(--line);background:#f4efdf}
+.step,.lang-en .step{min-width:0;padding:13px}
+.step b,.prod-head b{color:var(--green)}
+.callout{border-left:3px solid var(--gold)}
+.arrow{color:var(--rust)}
+.source-ref,.source-ref:hover{background:#f5edd9;border-color:var(--line)}
+.tablewrap th{color:#37452d;background:#eee7d4}
+.tablewrap tr:hover td{background:#f5efdf}
+.tests{color:#f7ebc8;background:var(--leaf)}
+.toolbar .btn{white-space:normal}
+.toolbar label,.field label{font-weight:600}
+.btn{font-weight:600;background:#174936;line-height:1.5;border:1px solid transparent}
+.btn.alt{background:transparent;border-color:#918565;color:#1c432d}
+.btn:hover{background:#863418;color:white;transform:none;filter:none}
+.field input,.field select,.toolbar select,.toolbar input,.toolbar textarea{color:var(--ink);background:#fffcf3;border-color:#c3b495;min-width:0;max-width:100%}
+.field input:focus,.toolbar select:focus,.field select:focus{border-color:#975c23;box-shadow:0 0 0 2px #975c2326}
+.fill{background:var(--green)}.fill.gold{background:#bc7e27}.fill.blue{background:#23618a}.fill.red{background:var(--red)}
+.track,.stack{background:#eae6d9}
+.chartrow,.lang-en .chartrow,.delta-row,.mix-row{grid-template-columns:minmax(0,1.05fr) minmax(28px,1fr) minmax(0,.76fr);font-size:13px;line-height:1.36}
+.chartrow>:last-child,.mix-row>:last-child,.delta-row>:last-child{text-align:right}
+/* Atlas. The paths, data colours, interactive targets and labels are the original SVG. */
+.world-card{background:transparent;padding:0;border:none}
+.world-card>.toolbar{padding:13px 0;margin:0 0 14px;border-block:1px solid #a0936e;gap:12px}
+.world-card>.toolbar label{font-size:13px;color:#3c4a35}
+#atlasSelect{padding:6px 30px 6px 12px;min-height:36px}
+#atlasCSV{margin-left:auto;background:var(--green);border:1px solid var(--green);color:var(--paper);padding:8px 16px}
+#atlasCSV:hover{background:var(--rust);border-color:var(--rust)}
+.map-titlebar{margin:0 0 9px;align-items:baseline}
+.map-titlebar strong{font:700 21px/1.12 var(--display);letter-spacing:-.015em}
+.map-key{font-size:10px;letter-spacing:.11em;color:#755328}
+.world-frame{border-radius:0;background:linear-gradient(162deg,#b4d6d7,#d3e4dc 45%,#b4d4d5);border:1px solid #778a7a;outline:1px solid #7c8a746e;outline-offset:-5px}
+.world-frame:after{content:"";background:url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIiBzdHJva2U9IiMyNTQ4NGEiIGZpbGw9Im5vbmUiPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSIzOSIgc3Ryb2tlLXdpZHRoPSIuOSIvPjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjM1IiBzdHJva2Utd2lkdGg9IjQiIHN0cm9rZS1kYXNoYXJyYXk9IjEgMy41OCIvPgo8Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSIzMCIgc3Ryb2tlLXdpZHRoPSIuOCIvPgo8ZyBpZD0iYXhpcyI+PHBhdGggZD0iTTYwIDYwTDMwIDMwTDU1IDQ3TDYwIDRMNjUgNDdMOTAgMzBMNjAgNjAiIGZpbGw9IiNmYWYwY2YiLz48cGF0aCBkPSJNNjAgNjBWNEw2NSA0N0w5MCAzMEw2MCA2MCIgZmlsbD0iIzI1NDg0YSIvPjxwYXRoIGQ9Ik02MCA2MEwzMCAzMEw1NSA0N1oiIGZpbGw9IiMyNTQ4NGEiLz48L2c+Cjx1c2UgaHJlZj0iI2F4aXMiIHRyYW5zZm9ybT0icm90YXRlKDkwIDYwIDYwKSIvPjx1c2UgaHJlZj0iI2F4aXMiIHRyYW5zZm9ybT0icm90YXRlKDE4MCA2MCA2MCkiLz48dXNlIGhyZWY9IiNheGlzIiB0cmFuc2Zvcm09InJvdGF0ZSgyNzAgNjAgNjApIi8+CjxjaXJjbGUgY3g9IjYwIiBjeT0iNjAiIHI9IjciIGZpbGw9IiNlMWE2NDkiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjYwIiByPSIzLjUiIGZpbGw9IiMyNTQ4NGEiLz4KPC9zdmc+Cg==") center /contain no-repeat;position:absolute;left:3%;bottom:14%;width:8%;aspect-ratio:1;pointer-events:none;opacity:.85}
+.world-map .graticule{stroke:#4c7777;stroke-width:.55;opacity:.38}
+.world-map .continent{fill:#fff1ce;stroke:#9f9775;stroke-width:.55}
+.world-map .country-shape.market{fill:#92b6a0;stroke:#517c63}
+.world-map .country-shape.origin{fill:#ba4a1e;stroke:#803714}
+.world-map .country-shape:is(.market,.origin):hover{fill:#ecb455}
+.marker circle{fill:#fff8de;stroke:#164933}
+.marker.origin circle{fill:#ac3013;stroke:#fff7dc}
+.marker text.maplabel{fill:#142f25;stroke:#fff7df;stroke-width:2.7px}
+.marker.origin text.maplabel{fill:#7f2410}
+.world-map>text{fill:#32565b}
+.marker.active circle,.marker:hover circle{stroke:#912f14;fill:#f4c267}
+.marker.origin.active text:not(.maplabel),.marker.origin:hover text:not(.maplabel){fill:#271909}
+.product-item{background:transparent;border:1px solid transparent;border-bottom-color:var(--line)}
+.product-item:hover,.product-item.active{border-color:#ac8c4a;background:#f5edda;transform:none}
+.product-meta{font-size:12px}
+.tooltip{background:#102b20;color:#fff1cf}
+.world-grid{gap:18px}
+.atlas-detail-grid .info-box{background:#fffbef}
+.card .kv{grid-template-columns:minmax(92px,.75fr) minmax(0,1.45fr)}
+@media(min-width:731px) and (max-height:810px){
+ .sidebar{padding-top:14px}.brand{padding-bottom:12px;margin-bottom:0}
+ .navlabel{margin:14px 4px 4px}.nav{min-height:34px;padding-block:7px}.sidefoot{margin-top:12px;padding-top:11px}
+}
+@media(min-width:731px) and (max-width:1100px){
+ .shell{grid-template-columns:204px minmax(0,1fr)}
+ .sidebar{padding-inline:10px}.nav{font-size:12px}.brand{gap:7px}.brand:before{width:39px}.brand b{font-size:21px}
+}
+@media(max-width:730px){
+ .shell{grid-template-columns:minmax(0,1fr)}
+ .sidebar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));position:relative;height:auto;overflow:hidden;padding:12px 14px 14px;gap:2px 6px}
+ .sidebar:before,.sidebar:after{background-size:260% auto;opacity:.4}
+ .navlabel,.brand,.sidefoot{grid-column:1/-1}
+ .brand{padding:0 0 8px;gap:9px;margin:0}
+ .brand:before{width:35px}.brand b,.brand b:lang(zh){font-size:21px;line-height:1.1}
+ .brand b br{display:none}.brand b{word-spacing:1px}.brand b br:after{content:" "}
+ .brand small{margin-top:2px;font-size:10px}
+ .navlabel{margin:6px 2px 0;font-size:9px}
+ .nav{min-height:32px;letter-spacing:-.01em;font-size:clamp(11px,3vw,13px);padding:6px;line-height:1.25;word-spacing:0;margin:0}
+ .sidefoot{margin-top:6px;padding:6px 0 0;font-size:10px;line-height:1.35;display:flex;flex-wrap:wrap;gap:2px 10px}
+ .sidefoot br{display:none}
+ .main{padding:0 14px 26px}
+ .top{gap:5px;padding:10px 0}.top .eyebrow{font-size:9px;letter-spacing:.07em}
+ .top-actions{gap:4px;flex-shrink:0;justify-content:end;max-width:54%}
+ .status{font-size:10px;line-height:1.25}.language-switch{font-size:11px;padding:4px 7px}
+}
+@container(max-width:980px){
+ .section-head{padding-right:33%}.section-head:after{width:32%}
+ #atlas .section-head{padding-right:43%}
+ #atlas .section-head:after{width:42%;background-size:100% auto;mask-image:linear-gradient(to right,transparent,#000 18%);background-position:right center}
+ .hero{padding:35px 28px;min-height:400px}
+ .hero-copy{width:54%}
+ .hero:before{background-position:30% center}
+ .hero:after{background:linear-gradient(90deg,#061009de 0%,#061009b8 39%,#061009ac 48%,transparent 62%)}
+ .hero h1{font-size:5.4cqw;line-height:.96}
+ .hero-buttons{gap:6px}.hero .btn{padding:9px 10px;font-size:12px}
+ .home-metrics{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px 0}
+ .home-metrics .card:nth-child(odd){border:0;padding-left:0}
+ .flow{display:grid;grid-template-columns:1fr 1fr}.arrow{display:none}
+ .grid.two,.grid.three,.viz-grid{grid-template-columns:minmax(0,1fr)}
+ .grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@container(max-width:770px){
+ .hero{padding:26px 25px 64cqw;align-items:flex-start}
+ .hero-copy{width:100%;max-width:none}
+ .hero:before{background-size:auto 62cqw;background-position:right bottom}
+ .hero:after{background:linear-gradient(0deg,transparent 48cqw,#080e08 62cqw)}
+ .hero h1,html:not(.lang-en) .hero h1{font-size:min(9.4cqw,64px);margin:18px 0}
+ .hero p,.hero-sub{max-width:100%}
+ .section-head,#atlas .section-head{padding:18px 0;min-height:0}
+ .section-head:after,#atlas .section-head:after{position:static;transform:none;width:100%;max-width:420px;align-self:center;margin:15px auto 0}
+ #atlas .section-head:after{height:auto;max-width:none;aspect-ratio:3;mask-image:linear-gradient(to right,transparent,#000 16%)}
+ .section-head .sub{font-size:13px}
+ #atlasSelect{max-width:70%;flex:1}
+ #atlasCSV{margin-left:0}
+ .map-titlebar strong{font-size:18px}
+ .map-key{text-align:right;font-size:9px}
+ .map-titlebar{align-items:center}
+ .world-card>.toolbar{gap:9px}
+ .atlas-detail-grid{grid-template-columns:minmax(0,1fr)}
+ .atlas-detail-grid .product-side,.atlas-detail-grid .info-box,.atlas-detail-grid #productSidebar{height:auto;min-height:0;max-height:none;overflow:visible}
+}
+@container(max-width:500px){
+ .card{padding:14px}.world-card{padding:0}
+ .top-actions{flex-direction:column;align-items:flex-end}
+ .hero{padding:22px 16px 66cqw}
+ .hero .btn{font-size:12px;padding:8px}
+ .home-metrics .card .metric{font-size:8cqw}
+ .home-metrics .card h3,.lang-en .home-metrics .card h3{font-size:13px}
+ .toolbar>*{max-width:100%}
+ .flow,.model-editor{grid-template-columns:minmax(0,1fr)}
+ .chartrow,.lang-en .chartrow,.delta-row,.mix-row{font-size:12px;gap:6px}
+ .card .metric{font-size:25px}
+ .grid.three,.grid.two,.viz-grid{grid-template-columns:minmax(0,1fr)}
+ .prod-head{flex-wrap:wrap}
+ .card .kv{grid-template-columns:minmax(0,1fr)}
+ .tablewrap table{min-width:470px}
+}
+@media print{.sidebar,.top,.hero-buttons,.toolbar,.btn{display:none!important}.shell{display:block}.main{padding:0}.hero,.section-head,.world-frame{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+/* Type fitting on compact screens */
+.hero h1:lang(en){font-size:min(4.54cqw,76px)}
+.hero .btn{font-family:Arial,'DejaVu Sans','PingFang SC',sans-serif}
+.hero p{text-shadow:0 1px 4px #000}
+.note a[data-go]{margin-inline-start:.24em;white-space:normal}
+#sources td:first-child{white-space:nowrap}
+@media(max-width:730px){
+ .brand b br,.sidefoot br{display:revert}
+ .sidefoot{display:block}
+ .sidefoot br:nth-of-type(2){display:none}
+}
+@container(max-width:980px){
+ .hero h1:lang(en){font-size:5cqw}
+ .hero:before{background-position:39% center}
+ .flow{display:flex;flex-direction:column;align-items:stretch;flex-wrap:nowrap;gap:3px}
+ .flow .step{flex:auto}
+ .flow .arrow{display:flex;transform:rotate(90deg);align-self:center;line-height:1}
+}
+@container(max-width:770px){
+ .hero h1:lang(en){font-size:min(9.1cqw,64px)}
+ .hero:before{background-position:right bottom}
+ .world-card>.toolbar{display:grid;grid-template-columns:auto minmax(0,1fr)}
+ #atlasSelect{max-width:none;width:100%}
+ #atlasCSV{grid-column:1/-1}
+}
+.marker[data-name="China"] .maplabel:lang(en){transform:translateX(-8px)}
+.marker[data-name="South Korea"] .maplabel:lang(en){transform:translateY(-8px)}
+.marker[data-name="Vietnam"] .maplabel:lang(en){transform:translateX(5px)}
+
+</style>
+<style>
+/* Navigation */
+#navToggle{
+ position:fixed;z-index:12;display:grid;place-items:center;
+ width:36px;height:36px;padding:0;top:12px;left:calc(var(--navWidth) - 18px);
+ color:#f6da9c;background:#10291e;border:1px solid #b09659;border-radius:50%;
+ box-shadow:0 2px 6px #081b1321;cursor:pointer;touch-action:manipulation
+}
+#navToggle:hover{color:#10291e;background:#f6da9c}
+#navToggle svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+#navToggle .mobile-icon{display:none}
+#navToggle[aria-expanded="false"] .chevron{transform:translateX(28px) scaleX(-1)}
+@media screen and (min-width:731px){
+ .shell{--navWidth:clamp(234px,18vw,268px);grid-template-columns:var(--navWidth) minmax(0,1fr)}
+ .sidebar{padding-right:20px}
+ .brand b:lang(en){font-size:clamp(21px,1.68vw,24px)}
+ .shell.nav-closed{grid-template-columns:minmax(0,1fr)}
+ .nav-closed .sidebar{display:none}
+ .nav-closed #navToggle{left:10px}
+ .nav-closed .top{padding-left:36px}
+ .main{padding-inline:clamp(26px,2.4vw,44px)}
+}
+@media screen and (min-width:731px) and (max-width:1100px){
+ .shell{--navWidth:204px}
+ .brand b:lang(en){font-size:20px}
+ .brand b:lang(zh){font-size:17px}
+}
+@media screen and (max-width:730px){
+ .sidebar{position:sticky;top:0;z-index:10;align-self:start;max-height:85vh;max-height:85dvh;overflow:auto;overscroll-behavior:contain;padding-top:10px}
+ .brand{padding-right:50px}
+ .nav-closed .sidebar{max-height:none;padding-bottom:10px;gap:0}
+ .nav-closed .brand{padding-bottom:0;border:0}
+ .nav-closed .sidebar>:not(.brand){display:none}
+ #navToggle{top:15px;left:auto;right:14px;width:42px;height:42px}
+ #navToggle .desktop-icon,#navToggle[aria-expanded="true"] .open-icon,#navToggle[aria-expanded="false"] .close-icon{display:none}
+ #navToggle .mobile-icon{display:block}
+ html{scroll-padding-top:86px}
+}
+@media print{#navToggle{display:none}}
+</style>
 </head>
 <body>
 <div class="shell">
-<aside class="sidebar">
+<button id="navToggle" type="button" aria-label="Collapse navigation" aria-controls="sidebar" aria-expanded="true">
+ <svg class="desktop-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5v14"/><path class="chevron" d="M17 6l-6 6 6 6"/></svg>
+ <svg class="mobile-icon" viewBox="0 0 24 24" aria-hidden="true"><path class="open-icon" d="M3 6h18M3 12h18M3 18h18"/><path class="close-icon" d="M5 5l14 14M5 19L19 5"/></svg>
+</button>
+<aside class="sidebar" id="sidebar">
   <div class="brand">
     <svg viewBox="0 0 60 60" aria-hidden="true"><circle cx="30" cy="30" r="28" fill="#b09268"/><circle cx="30" cy="30" r="22" fill="#e2c9a2"/><circle cx="30" cy="30" r="17" fill="#fff8e7"/><circle cx="30" cy="30" r="11" fill="#a7c7bc"/></svg>
-    <div><b>Coconut<br>Economics Lab</b><small>Independent research · editorial v2.1</small></div>
+    <div><b>Coconut<br>Economics Lab</b><small>Independent research</small></div>
   </div>
   <div class="navlabel">Discover / 研究证据</div>
   <button class="nav active" data-tab="home">01 研究首页<span>Research overview</span></button>
@@ -615,7 +903,7 @@ function translateText(s){
   result=result.replace(/(\d[\d,.]*)\s*吨(?=\s|$|[。.])/g,'$1 t').replace(/(\d[\d,.]*)\s*颗(?=\s|$|[。.])/g,'$1 nuts').replace(/(\d[\d,.]*)\s*只(?=\s|$|[。.])/g,'$1 birds').replace(/(\d[\d,.]*)\s*枚(?=\s|$|[。.])/g,'$1 eggs');
   return result;
 }
-const zhTranslations={"Coconut": "椰子", "Economics Lab": "经济学实验室", "Independent research · editorial v2.1": "独立研究 · 双语版第三版", "Discover / 研究证据": "研究证据", "Model / 模型实验": "模型实验", "Research / 研究档案": "研究档案", "Business of Food": "食品商业", "International Development Economics": "国际发展经济学", "Offline-ready HTML research tool": "支持离线运行的研究工具", "Around the World in One Coconut / Research Lab": "一颗椰子的环球旅行 / 研究实验室", "Independent research · Food & development economics": "独立研究 · 食品与发展经济学", "Around the World": "一颗椰子的", "in One Coconut": "环球旅行", "From China's Coconut Latte to Global Demand Complementarity": "从中国生椰拿铁到全球需求互补", "Market snapshot / 市场事实": "市场事实", "Observed": "公开数据", "US$4.125bn": "41.25亿美元", "研究逻辑 / Research logic": "研究逻辑", "02 / Interactive evidence": "02 / 交互式贸易数据", "03 / Market calibration": "03 / 市场校准", "04 / Calibrated model": "04 / 联合生产模型", "05 / Processing economics": "05 / 加工经济学", "06 / Inclusive growth": "06 / 包容性增长", "07 / Universal commodity lab": "07 / 通用商品实验室", "08 / Methods & sources": "08 / 方法与资料", "Philippines → Global markets": "菲律宾 → 全球市场", "JAN 2026 · Natural Earth / 1:110m": "2026年1月 · 自然地球底图 / 比例尺一比一亿一千万", "COUNTRY-LEVEL FLOW · PRODUCT-COLOR ENCODED": "国别贸易流向 · 按商品颜色区分", "CSV": "表格文件", "JSON": "模型文件", "PDF": "便携文档", "NPV": "净现值", "ICC": "国际椰子共同体", "UCAP": "菲律宾椰子产业协会", "PSA": "菲律宾统计局", "International Coconut Community": "国际椰子共同体", "Philippine Statistics Authority": "菲律宾统计局", "OpenSTAT": "开放统计数据库", "Tetra Pak Coconut Handbook": "利乐《椰子手册》", "Tetra Pak · Coconut Handbook": "利乐《椰子手册》", "Luckin Coffee": "瑞幸咖啡", "Banggai": "邦盖", "mature coconut": "成熟椰子", "Laguna Tall": "拉古纳高种椰子", "meat": "椰肉", "water": "椰子水", "shell": "椰壳", "husk": "椰衣", "kg": "千克", "FOB": "离岸价", "Coir Fibre": "椰衣纤维", "Coir Pith": "椰糠", "Scenario assumption": "情景假设", "Q3 2026 value of production": "2026年第三季度农业产值", "Weekly Prices of Coconut Products · July 2026": "2026年7月椰子产品周度价格", "Weekly Prices of Coconut Products · October 2026": "2026年10月椰子产品周度价格", "dehusked coconut": "去衣椰子", "coir fibre": "椰衣纤维", "coir pith": "椰糠", "均衡模型 / Joint production": "均衡模型与联合生产", "数据来源 / Evidence register": "数据来源", "coconut": "椰子", "chicken": "鸡", "egg": "鸡蛋", "cocoa": "可可", "milk": "乳品", "Philippines": "菲律宾", "China": "中国", "Malaysia": "马来西亚", "United Kingdom": "英国", "USA": "美国", "Netherlands": "荷兰", "Canada": "加拿大", "Vietnam": "越南", "Germany": "德国", "Japan": "日本", "India": "印度", "Indonesia": "印度尼西亚", "South Korea": "韩国", "PH": "菲", "CN": "中", "MY": "马", "UK": "英", "US": "美", "NL": "荷", "CA": "加", "VN": "越", "DE": "德", "JP": "日", "IN": "印", "ID": "尼", "KR": "韩", "Global coconut trade map": "全球椰子贸易地图", "Switch to English": "切换为英文", "Coconut Economics Lab | Around the World in One Coconut": "椰子经济学实验室｜一颗椰子的环球旅行", "Research overview": "研究概览", "Interactive world map": "交互式世界地图", "Market calibration": "市场校准", "Joint-product equilibrium": "联合产品均衡", "Processing economics": "加工经济学", "Farmer dividend": "农户红利", "Universal commodity lab": "通用商品实验室", "Methods & sources": "研究方法与资料", "US$1.619m": "161.9万美元", "US$147.104m": "1.47104亿美元", "kg 原奶": "千克原奶", "S1": "资料1", "S2": "资料2", "S3": "资料3", "S4": "资料4", "S5": "资料5", "S6": "资料6", "S7": "资料7", "S8": "资料8", "S9": "资料9", "S10": "资料10", "S11": "资料11"};
+const zhTranslations={"Coconut": "椰子", "Economics Lab": "经济学实验室", "Independent research": "独立研究", "Discover / 研究证据": "研究证据", "Model / 模型实验": "模型实验", "Research / 研究档案": "研究档案", "Business of Food": "食品商业", "International Development Economics": "国际发展经济学", "Offline-ready HTML research tool": "支持离线运行的研究工具", "Around the World in One Coconut / Research Lab": "一颗椰子的环球旅行 / 研究实验室", "Independent research · Food & development economics": "独立研究 · 食品与发展经济学", "Around the World": "一颗椰子的", "in One Coconut": "环球旅行", "From China's Coconut Latte to Global Demand Complementarity": "从中国生椰拿铁到全球需求互补", "Market snapshot / 市场事实": "市场事实", "Observed": "公开数据", "US$4.125bn": "41.25亿美元", "研究逻辑 / Research logic": "研究逻辑", "02 / Interactive evidence": "02 / 交互式贸易数据", "03 / Market calibration": "03 / 市场校准", "04 / Calibrated model": "04 / 联合生产模型", "05 / Processing economics": "05 / 加工经济学", "06 / Inclusive growth": "06 / 包容性增长", "07 / Universal commodity lab": "07 / 通用商品实验室", "08 / Methods & sources": "08 / 方法与资料", "Philippines → Global markets": "菲律宾 → 全球市场", "JAN 2026 · Natural Earth / 1:110m": "2026年1月 · 自然地球底图 / 比例尺一比一亿一千万", "COUNTRY-LEVEL FLOW · PRODUCT-COLOR ENCODED": "国别贸易流向 · 按商品颜色区分", "CSV": "表格文件", "JSON": "模型文件", "PDF": "便携文档", "NPV": "净现值", "ICC": "国际椰子共同体", "UCAP": "菲律宾椰子产业协会", "PSA": "菲律宾统计局", "International Coconut Community": "国际椰子共同体", "Philippine Statistics Authority": "菲律宾统计局", "OpenSTAT": "开放统计数据库", "Tetra Pak Coconut Handbook": "利乐《椰子手册》", "Tetra Pak · Coconut Handbook": "利乐《椰子手册》", "Luckin Coffee": "瑞幸咖啡", "Banggai": "邦盖", "mature coconut": "成熟椰子", "Laguna Tall": "拉古纳高种椰子", "meat": "椰肉", "water": "椰子水", "shell": "椰壳", "husk": "椰衣", "kg": "千克", "FOB": "离岸价", "Coir Fibre": "椰衣纤维", "Coir Pith": "椰糠", "Scenario assumption": "情景假设", "Q3 2026 value of production": "2026年第三季度农业产值", "Weekly Prices of Coconut Products · July 2026": "2026年7月椰子产品周度价格", "Weekly Prices of Coconut Products · October 2026": "2026年10月椰子产品周度价格", "dehusked coconut": "去衣椰子", "coir fibre": "椰衣纤维", "coir pith": "椰糠", "均衡模型 / Joint production": "均衡模型与联合生产", "数据来源 / Evidence register": "数据来源", "coconut": "椰子", "chicken": "鸡", "egg": "鸡蛋", "cocoa": "可可", "milk": "乳品", "Philippines": "菲律宾", "China": "中国", "Malaysia": "马来西亚", "United Kingdom": "英国", "USA": "美国", "Netherlands": "荷兰", "Canada": "加拿大", "Vietnam": "越南", "Germany": "德国", "Japan": "日本", "India": "印度", "Indonesia": "印度尼西亚", "South Korea": "韩国", "PH": "菲", "CN": "中", "MY": "马", "UK": "英", "US": "美", "NL": "荷", "CA": "加", "VN": "越", "DE": "德", "JP": "日", "IN": "印", "ID": "尼", "KR": "韩", "Global coconut trade map": "全球椰子贸易地图", "Switch to English": "切换为英文", "Coconut Economics Lab | Around the World in One Coconut": "椰子经济学实验室｜一颗椰子的环球旅行", "Research overview": "研究概览", "Interactive world map": "交互式世界地图", "Market calibration": "市场校准", "Joint-product equilibrium": "联合产品均衡", "Processing economics": "加工经济学", "Farmer dividend": "农户红利", "Universal commodity lab": "通用商品实验室", "Methods & sources": "研究方法与资料", "US$1.619m": "161.9万美元", "US$147.104m": "1.47104亿美元", "kg 原奶": "千克原奶", "S1": "资料1", "S2": "资料2", "S3": "资料3", "S4": "资料4", "S5": "资料5", "S6": "资料6", "S7": "资料7", "S8": "资料8", "S9": "资料9", "S10": "资料10", "S11": "资料11"};
 const zhKeys=Object.keys(zhTranslations).sort((a,b)=>b.length-a.length);
 const zhPattern=new RegExp(zhKeys.map(k=> ( /^[A-Za-z]/.test(k)?'(?<![A-Za-z0-9])':'')+escapeRegex(k)+(/[A-Za-z0-9]$/.test(k)?'(?![A-Za-z0-9])':'')).join('|'),'g');
 function translateChinese(s){
@@ -677,5 +965,44 @@ renderAll();
 $('testMsg').textContent='点击“运行自检”查看模型约束测试结果。';
 refreshLanguage();
 </script>
-<script>showTab('atlas');</script></body>
+<script>
+showTab('home');
+(() => {
+  const toggle = document.getElementById('navToggle');
+  const shell = toggle.closest('.shell');
+  const sidebar = document.getElementById('sidebar');
+  const mobile = window.matchMedia('(max-width: 730px)');
+  function label() {
+    const open = toggle.getAttribute('aria-expanded') === 'true';
+    const text = language === 'en'
+      ? (open ? 'Collapse navigation' : 'Expand navigation')
+      : (open ? '收起导航栏' : '展开导航栏');
+    toggle.title = text;
+    toggle.setAttribute('aria-label', text);
+  }
+  function setOpen(open) {
+    shell.classList.toggle('nav-closed', !open);
+    toggle.setAttribute('aria-expanded', String(open));
+    sidebar.scrollTop = 0;
+    label();
+  }
+  toggle.addEventListener('click', () => setOpen(shell.classList.contains('nav-closed')));
+  document.getElementById('langToggle').addEventListener('click', label);
+  sidebar.addEventListener('click', event => {
+    if (mobile.matches && event.target.closest('[data-tab]')) {
+      setOpen(false);
+      toggle.focus({preventScroll:true});
+    }
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true' &&
+        (mobile.matches || sidebar.contains(event.target) || toggle === event.target)) {
+      setOpen(false);
+      toggle.focus({preventScroll:true});
+    }
+  });
+  mobile.addEventListener('change', () => setOpen(!mobile.matches));
+  setOpen(!mobile.matches);
+})();
+</script></body>
 </html>
