@@ -806,6 +806,7 @@ dialog.cooking{width:1120px;max-width:95vw;max-height:95dvh;scrollbar-width:thin
 .beat:last-child span{color:#1e5434;font-weight:bold}
 .beat small{display:block;padding-bottom:.2em}
 :lang(zh-CN) .beat{line-height:1.65}
+.closing-plate{display:block;width:min(100%,640px,max(280px,calc(90svh - 330px)));height:auto;margin:clamp(26px,4cqw,46px) auto clamp(16px,2.5cqw,28px);break-inside:avoid}
 .turn{display:block;padding:1.25em 0 1.6em;border-top:2px solid}
 .turn span{display:block;color:var(--blue);font-size:clamp(25px,4.1cqw,39px);font-weight:700;letter-spacing:-.045em;line-height:1.15;margin-top:.18em}
 .turn b{display:inline-block;transition:transform .2s}
@@ -917,6 +918,20 @@ html:lang(zh) #kitchen .kgo,html:lang(zh) #dinner .dgo,html:lang(zh) #morning .p
 @container(max-width:700px){
  #dinner.dp-short .slip{margin-inline:8px;width:auto}
  #dinner .ink{padding-inline:3px;margin-inline:3px}
+}
+
+@supports (mix-blend-mode:darken){
+ .article.closing{background:var(--paper);isolation:isolate}
+ .closing-plate{mix-blend-mode:darken;filter:brightness(1.035)}
+}
+@media(min-width:721px) and (min-aspect-ratio:7/10){
+ @container (min-width:610px){
+  .article.closing{padding-bottom:0}
+  .closing-plate{width:min(100%,660px,max(280px,calc(91svh - 216px)));margin:clamp(32px,5cqw,48px) auto clamp(20px,3cqw,28px)}
+  .closing+.turn,.closing+.turn+.minifoot{vertical-align:top;width:50%;min-height:100px;border-top:2px solid;display:inline-flex;padding:12px 0;align-items:center}
+  .closing+.turn{flex-direction:column;align-items:flex-start;justify-content:center}
+  .closing+.turn+.minifoot{justify-content:flex-end;gap:clamp(20px,4cqw,40px);flex-wrap:wrap}
+ }
 }
 </style>
 
@@ -2741,8 +2756,9 @@ function article(last){
  }).join('')
  const notes=last?refs.map(([author,title,url,journal,en,zh],i)=>'<li data-par="ref'+i+'" tabindex="-1" id="ref'+(i+1)+'">'+author+' · <a rel="noopener noreferrer" href="'+url+'" target="_blank">'+title+'</a><small>'+journal+'</small>'+pick([en,zh])+'</li>').join(''):''
  const endnotes=last?'<details id="endnotes"><summary data-par="notes">'+t('notes')+'</summary><p>'+pick(['The classroom, the dinner and the cookery class are imagined. The papers below informed the stories. Each title links to the paper or its abstract.','教室、晚餐和厨房里的情节均为虚构。点击英文篇名可查看论文或摘要。'])+'</p><ol>'+notes+'</ol></details>':''
+ const backCover=last?'<img class="closing-plate" data-par="back-cover" src="assets/ab99819a7206.webp" width="1254" height="1254" loading="lazy" decoding="async" alt="'+pick(['Management, Apparently. Issue 01, Before the Promotion, by Yanhong Wu. Four people push and pull a giant red full stop into place while a waiter brings tea.','《Management, Apparently.》第一期，吴彦泓。四个人推球、拉绳，试着把巨大的红色句号安到刊名末尾，侍者端着茶走来。'])+'">':''
  const more=last?nextLink('#top',t('edition'),t('home')):nextLink('#story-1',pick(['Story 01','故事 01']),sectionTitle(stories[0]))
- return '<article class="article '+(last?'closing':'opening')+'"><div class="kicker">'+t(last?'closing':'opening')+'</div>'+body+endnotes+'</article>'+more+'<div class="minifoot"><a class="link" href="#contents">'+t(last?'toList':'backNote')+'</a><a class="link" href="'+(last?'#essay':'#top')+'">'+t(last?'essayLink':'home')+'</a></div>'
+ return '<article class="article '+(last?'closing':'opening')+'"><div class="kicker">'+t(last?'closing':'opening')+'</div>'+body+endnotes+backCover+'</article>'+more+'<div class="minifoot"><a class="link" href="#contents">'+t(last?'toList':'backNote')+'</a><a class="link" href="'+(last?'#essay':'#top')+'">'+t(last?'essayLink':'home')+'</a></div>'
 }
 function panel(id){
  reader.classList.toggle('school',id==='#story-1')
