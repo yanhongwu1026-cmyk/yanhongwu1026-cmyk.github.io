@@ -1,1 +1,85 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Personal Portfolio</title><style>body{font:16px system-ui,sans-serif;background:#f5f3ed;color:#26352c;display:grid;place-items:center;min-height:95vh}main{text-align:center;max-width:32rem;padding:1rem}</style></head><body><main id="status" role="status">Loading portfolio…</main><script>const parts=["portfolio/v5.19.0/part-00.txt","portfolio/v5.19.0/part-01.txt","portfolio/v5.19.0/part-02.txt","portfolio/v5.19.0/part-03.txt","portfolio/v5.19.0/part-04.txt","portfolio/v5.19.0/part-05.txt","portfolio/v5.19.0/part-06.txt","portfolio/v5.19.0/part-07.txt","portfolio/v5.19.0/part-08.txt","portfolio/v5.19.0/part-09.txt","portfolio/v5.19.1/part-10.txt","portfolio/v5.19.0/part-11.txt","portfolio/v5.19.1/part-12.txt","portfolio/v5.19.1/part-13.txt"];Promise.all(parts.map(async p=>{const r=await fetch(new URL(p,location.href));if(!r.ok)throw Error(r.status);return r.text()})).then(parts=>{const html=parts.join('');if(html.length!==16670263)throw Error('Incomplete portfolio');document.open();document.write(html);document.close()}).catch(()=>{document.getElementById('status').innerHTML='Unable to load the portfolio. <button onclick="location.reload()">Try again</button>'});</script><noscript>Please enable JavaScript to view the portfolio.</noscript></body></html>
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#faf9f5"><title>Yanhong Wu · The CMYK Edition</title>
+<meta name="description" content="Majoring in finance. Auditing the world. Independent research, field notes and other enquiries by Yanhong Wu.">
+<link rel="canonical" href="https://yanhongwu1026-cmyk.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Yanhong Wu · The CMYK Edition">
+<meta property="og:description" content="Majoring in finance. Auditing the world. Independent research, field notes and other enquiries by Yanhong Wu.">
+<meta property="og:url" content="https://yanhongwu1026-cmyk.github.io/">
+<meta property="og:image" content="https://yanhongwu1026-cmyk.github.io/cmyk/v1.5/edition.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Yanhong Wu, The CMYK Edition. Six illustrated covers of independent research and writing.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" as="image" href="cmyk/v1.5/art/name.webp" fetchpriority="high">
+<link rel="preload" as="image" href="cmyk/v1.5/art/dot.webp" fetchpriority="high">
+<link rel="preload" as="font" href="cmyk/v1.5/art/b.woff" type="font/woff" crossorigin>
+<script defer src="cmyk/v1.5/data.js"></script>
+<script defer src="cmyk/v1.5/app.js"></script>
+<link rel="icon" href="cmyk/v1.5/art/brand.webp"><link rel="stylesheet" href="cmyk/v1.5/style.css">
+</head><body>
+<noscript><style>body>header,body>nav,body>main,body>footer{display:none!important}.plain{font:20px/1.6 Georgia,serif;width:min(38em,86%);margin:8vh auto}.plain a{text-decoration:underline}.plain li{margin:1em 0}</style>
+<div class="plain"><h1>Yanhong Wu</h1><p>Majoring in finance. Auditing the world. Independent research, field notes and other enquiries by Yanhong Wu.</p><ol><li><a href="https://yanhongwu1026-cmyk.github.io/coconut/">Around the World in One Coconut</a></li>
+<li><a href="https://yanhongwu1026-cmyk.github.io/one-storey-higher/">One Storey Higher</a></li>
+<li><a href="https://yanhongwu1026-cmyk.github.io/antibiotic/">The Blockbuster Paradox</a></li>
+<li><a href="https://yanhongwu1026-cmyk.github.io/sea/">The Currency of the Sea</a></li>
+<li><a href="https://yanhongwu1026-cmyk.github.io/human-sensor/">The Human Sensor</a></li>
+<li><a href="https://yanhongwu1026-cmyk.github.io/management/">Management, Apparently.</a></li></ol><p>Enable JavaScript for the interactive edition.</p></div></noscript>
+<header id="cover" class="page">
+<div class="issue"><a href="#cover"><img alt="" src="cmyk/v1.5/art/brand.webp">The CMYK Edition</a><span data-en="Independent Research & Writing" data-zh="独立研究与写作"></span><span>2026</span><b class="bar"></b></div>
+<h1><button type="button" id="replayName" aria-label="Yanhong Wu · Replay opening"><img class="word" fetchpriority="high" src="cmyk/v1.5/art/name.webp" alt="Yanhong Wu"></button><a href="#colophon" aria-label="Colophon"><img fetchpriority="high" src="cmyk/v1.5/art/dot.webp" alt="."></a></h1>
+<p data-en="Research in <em>full colour.</em>" data-zh="研究，<em>全彩印刷。</em>"></p></header>
+<nav><div class="page" id="menu"><a href="#cover" class="mini" aria-label="Yanhong Wu · Return to cover"><img src="cmyk/v1.5/art/brand.webp" alt=""><img src="cmyk/v1.5/art/name.webp" alt=""><img src="cmyk/v1.5/art/dot.webp" alt=""></a>
+<a href="#stories"><b>Cover Stories</b><small data-en="Research, Essays & Other Enquiries" data-zh="研究、随笔与其他探索"></small></a>
+<a href="#portrait"><b>The Portrait</b><small data-en="About" data-zh="关于我"></small></a>
+<a href="#field"><b>Field Notes</b><small data-en="Experience & Public Interest" data-zh="实践与公益"></small></a>
+<a href="#archive"><b>The Archive</b><small data-en="Academic Records & Selected Work" data-zh="学业与作品"></small></a>
+<button id="lang" aria-label="Switch language">EN / 中文</button></div></nav>
+<main>
+<section id="stories" class="page">
+<div id="dock"><button id="drawer" aria-controls="press" aria-expanded="false">The Printing Room <span></span>　⌃</button><div id="press"><img class="plaque" alt="The Printing Room · Model 01 / CMYK" src="cmyk/v1.5/art/label.webp">
+<div class="bio"><p data-en="I start with everyday puzzles and follow the incentives." data-zh="我从日常生活中的疑问出发，追寻背后的激励机制。"></p>
+<span data-en="Finance undergraduate at Southwestern University of Finance and Economics." data-zh="西南财经大学 · 金融学本科生"></span></div>
+<div class="selector"><select id="sample" aria-label="Choose a cover to separate"></select><span>PLATES ⌄</span></div>
+<div id="plates"></div><div class="meter"><div>INK COVERAGE　　　 50　　 75　　 100</div></div>
+<div id="controls"><button id="solo" class="down">Solo</button><button id="mix">Mix</button><button id="full">Full Colour</button><button id="play" aria-label="Run print sequence" title="Print sequence">▶</button></div></div>
+</div><div id="works"><div class="worktop"><strong></strong><div><button id="grid" aria-pressed="true" class="on" data-en="⊞ &nbsp;Covers" data-zh="⊞ 封面"></button><button id="list" aria-pressed="false" data-en="☰ &nbsp;Index" data-zh="☰ 索引"></button></div></div>
+<div class="gallery"></div><div class="second"></div><div class="gallery"></div></div>
+<div class="trim" aria-hidden="true"></div><footer><span>Folio　 01　 /　 Cover Stories</span><i></i><span>Full Colour　 /　 CMYK</span></footer></section>
+<section id="portrait"><div class="page">
+<div class="proofStage">
+<h2 class="eyebrow"><i></i>02　 /　 THE PORTRAIT　 ───　 ARTIST’S PROOF</h2>
+<div class="proofArt"><img class="script" loading="lazy" decoding="async" src="cmyk/v1.5/art/script0.webp" alt="Proof of Curiosity"><div class="fig"><img loading="lazy" decoding="async" src="cmyk/v1.5/art/figure0.webp" alt="Yanhong examining a magenta print proof"><img class="retouch" loading="lazy" decoding="async" src="cmyk/v1.5/art/figure0.webp" alt=""></div><div class="fig fly"><img loading="lazy" decoding="async" src="cmyk/v1.5/art/figure1.webp" alt="A paper butterfly on her fingertip"><img class="retouch" loading="lazy" decoding="async" src="cmyk/v1.5/art/figure1.webp" alt=""></div>
+<img class="proofTail" loading="lazy" decoding="async" src="cmyk/v1.5/art/figure1.webp" aria-hidden="true" alt="">
+<button id="paper" aria-label="Fold or unfold the proof"></button><button id="pin" aria-label="Open staff ID"></button>
+<div id="fold"><b></b><b></b></div></div>
+<div class="intro"><h3 data-en="Majoring in finance. Auditing the world." data-zh="主修金融，旁听世界。"></h3><p><span data-en="I’m Yanhong Wu, a finance student in Chengdu." data-zh="我是吴彦泓，在成都读金融。"></span><br><span class="soloTeam" data-en="The entire editorial team is pictured here." data-zh="本刊编辑部全员都在这张肖像里。"></span><span class="newTeam"><span data-en="The editorial team has since grown by one." data-zh="编辑部后来又添了一位成员。"></span> <svg width="24" height="20" viewBox="0 0 24 20" role="img" aria-label="Paper butterfly"><path fill="#e60078" d="M12 14L1 1 3 12Z"/><path fill="#eb7595" d="M12 14L3 12 5 19Z"/><path fill="#e0af21" d="M12 14L23 4 18 15Z"/><path fill="#00a3d0" d="M22 8L23 4 19 8Z"/><path fill="#723542" d="M12 14L5 19 13 16Z"/></svg></span></p>
+<button id="view" data-en="▣　View Staff ID　↗" data-zh="▣　查看工牌　↗"></button></div></div>
+<footer><button id="switchProof">A.P.　01/02　⟶</button><i></i><span>The CMYK Edition</span></footer></div></section>
+<section id="field"><div class="page"><div class="fieldbody">
+<div class="left"><h2 class="eyebrow"><i></i>03　 /　 FIELD NOTES　 ───　 <span id="current">INDEX</span></h2>
+<div id="fieldTitle">Field<em>Notes</em><small data-en="For things worth looking into." data-zh="一些值得细看的事。"></small></div>
+<div id="plate" class="proofBlank"><img id="film" loading="lazy" decoding="async" src="cmyk/v1.5/art/film.webp" alt=""><span class="serial" aria-hidden="true">00</span><div class="shine"><div class="glint"></div></div><div id="inkbox" hidden><img id="ink" alt=""></div><button hidden id="replay" title="Replay" aria-label="Replay illustration"></button></div>
+</div><div id="directory"></div><article id="reading" hidden></article></div>
+<footer><span>Folio　 03　 /　 Field Notes</span><i></i><span>The CMYK Edition</span></footer></div></section>
+<section id="archive" class="page">
+<div class="archiveHead"><h2 class="eyebrow"><i></i>04　 /　 THE ARCHIVE　 ───　 PLATE　 <span id="num">01</span> / 04</h2><button class="albumLink" data-en="The Other Curriculum　↗" data-zh="另一份课表　↗"></button></div>
+<div id="titleArt"><img alt="The Archive" loading="lazy" decoding="async" src="cmyk/v1.5/art/archive.webp"><div id="optic"><div class="glass"><span id="microtext" aria-hidden="true"></span><button id="magnified"></button></div><div class="rim"></div></div></div>
+<div id="records"></div><div id="tabs"></div>
+<footer><span>Folio　 04　 /　 The Archive</span><button class="albumLink">Microprint　<span class="bars"></span>　⊕　Aa Aa Aa</button><span>The CMYK Edition</span></footer></section>
+<section class="page" id="colophon">
+<div class="endtop"><h2 class="eyebrow"><i></i>COLOPHON　 /　 FULL COLOUR</h2><button id="reprint" data-en="↑　Reprint" data-zh="↑　重新印刷"></button></div>
+<div id="dotStage"><button type="button" class="dot" aria-label="Play moiré animation" aria-pressed="false"><i></i><i></i><i></i></button><canvas id="moire" aria-hidden="true"></canvas></div>
+<div class="endnotes"><div data-en="CMYK was originally a matter of availability.<br>It has since become a matter of taste.¹<small>¹ It was only meant to be a username.</small>" data-zh="起初选 CMYK，是因为还没人用。<br>后来，就成了品味问题。¹<small>¹ 本来只想取个用户名。</small>"></div>
+<div data-en="Research &amp; Art Direction　 /　 Yanhong Wu<br>First Edition　 /　 2026<br>Ink Consumption　 /　 0 ml" data-zh="研究与艺术指导　 /　 吴彦泓<br>第一版　 /　 2026<br>油墨用量　 /　 0 毫升"></div></div>
+<footer><span>© 2026　 Yanhong Wu</span><i></i><span>The CMYK Edition　 <b class="bar"></b></span></footer></section>
+</main>
+<dialog id="staff"><div class="cardbox"><div class="badge"><div class="face"><img loading="lazy" decoding="async" src="cmyk/v1.5/art/card0.webp" alt="Yanhong Wu · Researcher & Editor"><span class="position">Researcher &amp; Editor</span><button id="zoomPhoto" aria-label="Enlarge original photograph"></button></div><div class="face verso"><img loading="lazy" decoding="async" src="cmyk/v1.5/art/card1.webp" alt="Independent Research. Access to all departments."><span class="job">Interdepartmental coordination.</span></div></div></div><button id="flip" data-en="Flip ↻" data-zh="翻面 ↻"></button><button class="close" aria-label="Close">×</button></dialog>
+<dialog id="photo"><img loading="lazy" decoding="async" src="cmyk/v1.5/art/photo.webp" alt="Yanhong Wu · studio portrait"><button class="close" aria-label="Close">×</button></dialog>
+<dialog id="record" aria-labelledby="recordTitle"><div class="recordTools"><button class="close" aria-label="Close">×</button></div><div class="entry"></div></dialog>
+<dialog id="album"><div class="albumtop"><div class="eyebrow"><i></i>04　 /　 THE ARCHIVE　 ───　 PRIVATE COLLECTION</div><button class="close" data-en="Back to archive　 ×" data-zh="返回档案　 ×"></button></div>
+<div class="collection"><div><h2>The<br>Other<br><em>Curriculum</em></h2><p data-en="Omitted from the CV.<br>Retained in the unabridged edition." data-zh="简历里略去的，<br>完整版里都留着。"></p></div><div id="stamps"></div></div>
+<footer><span>Folio　 04　 /　 The Archive</span><i></i><span>The CMYK Edition</span></footer></dialog>
+</body></html>
